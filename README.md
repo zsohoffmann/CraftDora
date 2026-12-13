@@ -92,6 +92,28 @@ Every export (PNG and printed pages) carries a small grey “Made with CraftDora
 
 ## Screenshots
 
+### The studio (web)
+
+<p align="center">
+  <img src="docs/screenshot-studio-start.jpg" alt="CraftDora start screen: the Cross-stitch and Paint by numbers cards and recent projects with thumbnails and progress">
+  <br><em>Start screen – choose a craft or carry on with a recent project</em>
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshot-studio-cross-stitch.jpg" alt="Cross-stitch workspace: the chart on the canvas, the pattern settings panel on the left and the DMC thread list on the right"></td>
+    <td width="50%"><img src="docs/screenshot-studio-paint-by-numbers.jpg" alt="Paint-by-numbers workspace in Progress view: painted areas filled with their colours, the colour key with progress on the right"></td>
+  </tr>
+  <tr>
+    <td align="center"><em>Cross-stitch – the chart with floating panels</em></td>
+    <td align="center"><em>Paint by numbers – marking painted areas</em></td>
+  </tr>
+</table>
+
+<p align="center"><sub>Photos in the screenshots © Zsolt Hoffmann</sub></p>
+
+### Cross-stitch
+
 <p align="center">
   <img src="docs/screenshot-pattern.png" alt="CraftDora main window: settings in the sidebar and the generated cross-stitch chart with symbols, grid numbers and the DMC thread key">
   <br><em>Pattern view – settings on the left, the chart with symbols and the DMC key on the right</em>
