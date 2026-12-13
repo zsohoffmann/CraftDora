@@ -5,7 +5,7 @@
 <h1 align="center">CraftDora</h1>
 
 <p align="center">
-  <b>Turn your photos into cross-stitch patterns – free and offline, on your Mac or in any browser.</b><br>
+  <b>Turn your photos into cross-stitch patterns and paint-by-numbers sheets – free and offline, in any browser (cross-stitch also as a Mac app).</b><br>
   Created by <a href="https://zsolthoffmann.com">Zsolt Hoffmann</a> · <a href="https://www.instagram.com/zsolthoffmanncom">Instagram</a>
 </p>
 
@@ -31,7 +31,16 @@ Most pattern makers are online services, subscriptions or apps that want an acco
 
 We live in the age of AI, where images can be generated in seconds. CraftDora goes the other way: it uses the computer only to prepare the chart, so that **people can create something slow, personal and handmade**. If it helps even one new piece of embroidery come into the world, it has done its job.
 
-## Features
+## Two crafts in one studio
+
+The web version is a small craft studio. The start screen offers two crafts and your recent projects:
+
+- **Cross-stitch** – a symbol chart with real DMC thread colours, a stitched preview and progress tracking (also available as a native Mac app).
+- **Paint by numbers** – numbered areas, a colour key, a painted preview and a printable outline sheet, optionally matched to the paints you own.
+
+Every export (PNG and printed pages) carries a small grey “Made with CraftDora” label in a corner.
+
+## Cross-stitch features
 
 **From photo to pattern**
 - Open any image (JPEG, PNG, HEIC, …) or simply drag it onto the window
@@ -59,6 +68,23 @@ We live in the age of AI, where images can be generated in seconds. CraftDora go
 - Highlight one colour at a time, mark a whole colour as done, undo with **⌘Z**
 - Progress is saved automatically and restored when you reopen the same image with the same settings
 
+## Paint-by-numbers features (web)
+
+- **Canvas size presets** – 30 × 30, 30 × 40, 40 × 50, 50 × 70 cm, A4, A3 (portrait or landscape) or the original ratio, with draggable crop and crop zoom
+- **Number of colours** (4–36) and **detail level** (1–10): the photo is smoothed while keeping edges, colours are reduced with k-means in Lab colour space, and areas too small or too thin to paint are merged into their neighbours
+- **Numbers at the most interior point** of every area, so they sit comfortably inside it
+- **Colour key** with the share of the picture per colour, a **painted preview** with a canvas texture, and the **outline sheet**
+- **Your own paint stash** – there is no open database of paint colours, so you can build your own: name, brand, paint type and colour (picker, or picked from a photo of a swatch). When switched on, every colour is matched to the closest paint you own (CIEDE2000). The stash can be exported and imported as JSON.
+- **Progress** – tap the areas you have painted and they fill with their colour (or fade away), highlight one colour to see where it goes, mark a whole colour, undo
+- **Export** – outline sheet with key or painted preview as PNG; **Print / PDF** on A4 or A3: the outline sheet fitted to the paper, then the colour key with a painted reference
+
+## Studio features (web)
+
+- **Start screen** with recent projects (thumbnail, progress) – reopen a project and carry on where you left off. Projects, photos and progress are stored only in your browser.
+- **The whole window is your canvas**; settings live in floating panels that you can drag, fold away and close – their positions are remembered.
+- **Touch-friendly** – pinch to zoom, two fingers to move, one finger to mark, a bottom toolbar within thumb reach; on phones the panels open as bottom sheets. Works well on iPad.
+- Light and dark mode (automatic or manual), English and Hungarian (automatic or manual).
+
 **Everything else**
 - English and Hungarian interface (follows your system language; can be changed in the sidebar)
 - Native Mac app **and** a web version that runs in any modern browser
@@ -66,15 +92,26 @@ We live in the age of AI, where images can be generated in seconds. CraftDora go
 
 ## Screenshots
 
+The screenshots show the web version.
+
+### Start screen
+
 <p align="center">
-  <img src="docs/screenshot-pattern.png" alt="CraftDora main window: settings in the sidebar and the generated cross-stitch chart with symbols, grid numbers and the DMC thread key">
-  <br><em>Pattern view – settings on the left, the chart with symbols and the DMC key on the right</em>
+  <img src="docs/screenshot-studio-start.jpg" alt="CraftDora start screen: the Cross-stitch and Paint by numbers cards and recent projects with thumbnails and progress">
+  <br><em>Choose a craft or carry on with a recent project</em>
+</p>
+
+### Cross-stitch
+
+<p align="center">
+  <img src="docs/screenshot-pattern.jpg" alt="Cross-stitch workspace: the chart with symbols, grid numbers and the DMC key on the canvas, pattern settings in a floating panel on the left and the thread list on the right">
+  <br><em>Pattern view – the chart on the canvas, settings and threads in floating panels</em>
 </p>
 
 <table>
   <tr>
     <td width="50%"><img src="docs/screenshot-preview.jpg" alt="Stitched preview: shaded cross stitches on Aida fabric"></td>
-    <td width="50%"><img src="docs/screenshot-progress.png" alt="Progress view: finished colour areas have faded away, only the remaining stitches are visible"></td>
+    <td width="50%"><img src="docs/screenshot-progress.jpg" alt="Progress view: finished colours have faded away, only the remaining stitches are visible; the thread list shows progress per colour"></td>
   </tr>
   <tr>
     <td align="center"><em>Preview – roughly how it will look stitched</em></td>
@@ -83,9 +120,29 @@ We live in the age of AI, where images can be generated in seconds. CraftDora go
 </table>
 
 <p align="center">
-  <img src="docs/screenshot-threads.png" width="320" alt="Thread list with DMC codes, names and stitch counts">
+  <img src="docs/screenshot-threads.jpg" width="320" alt="Thread list with DMC codes, names and stitch counts">
   <br><em>Thread list with DMC codes and stitch counts</em>
 </p>
+
+### Paint by numbers
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshot-pbn-outline.jpg" alt="Paint-by-numbers outline view: numbered areas and the colour key"></td>
+    <td width="50%"><img src="docs/screenshot-pbn-painted.jpg" alt="Painted preview of the same picture with a canvas texture"></td>
+  </tr>
+  <tr>
+    <td align="center"><em>Outline – numbered areas and the colour key</em></td>
+    <td align="center"><em>Painted – how the finished painting will look</em></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshot-studio-paint-by-numbers.jpg" alt="Paint-by-numbers Progress view: painted areas filled with their colours, the colour key with progress per colour">
+  <br><em>Progress – tap the areas you have painted</em>
+</p>
+
+<p align="center"><sub>Photos in the screenshots © Zsolt Hoffmann</sub></p>
 
 ## Examples
 
@@ -112,12 +169,12 @@ We live in the age of AI, where images can be generated in seconds. CraftDora go
 
 ## Use it in your browser (Windows, Mac, Linux, iPad)
 
-Open **[zsohoffmann.github.io/CraftDora](https://zsohoffmann.github.io/CraftDora/)** – that's it. The web version has the same features as the Mac app: shapes and crop, image adjustments, DMC thread matching, the stitched preview and progress tracking.
+Open **[zsohoffmann.github.io/CraftDora](https://zsohoffmann.github.io/CraftDora/)** – that's it. For cross-stitch, the web version has the same features as the Mac app: shapes and crop, image adjustments, DMC thread matching, the stitched preview and progress tracking. Paint by numbers is available in the web version only.
 
 - **Your photos never leave your device.** Everything is processed inside your browser; nothing is uploaded.
 - **Works offline.** Once the page has loaded, you don't need an internet connection. You can also save the page (*File → Save Page As…*, or download [`docs/index.html`](docs/index.html)) and open the file from your computer any time.
 - **Export** a PNG, or use **Print / PDF** and choose *Save as PDF* in your browser's print dialog.
-- Your progress is saved in the browser you use. Clearing your browser data also clears the saved progress.
+- Your projects, paint stash and progress are saved in the browser you use. Clearing your browser data also clears them – export your paint stash as JSON if you want a backup.
 - Works best in an up-to-date Chrome, Edge, Firefox or Safari. HEIC photos open in Safari; in other browsers, use JPEG or PNG.
 
 ## Download & install the Mac app
@@ -151,7 +208,27 @@ The script compiles the app, signs it ad hoc for your own Mac and creates `build
 
 Apps you build yourself don't trigger the Gatekeeper warning on your own Mac.
 
+### Working on the web version
+
+The web app is a single, self-contained file: [`docs/index.html`](docs/index.html). It is generated from readable sources – edit those, then rebuild:
+
+```
+web/template.html   page structure and styles
+web/src/*.js        engines (cross-stitch, paint by numbers), renderers and UI
+web/assets/icon.png app icon (embedded as a data URI)
+web/build.py        assembles docs/index.html
+```
+
+```bash
+python3 web/build.py
+```
+
 ## How to use
+
+**Paint by numbers (web):** choose *Paint by numbers* on the start screen, open a photo, pick a canvas size and drag the crop, then set the number of colours and the detail level. Check the *Painted* view, print the outline sheet, and mark the areas you have painted in *Progress*. To use your own paints, open *My paint stash…*, add them, and switch on *Match to my paints*.
+
+**Cross-stitch:**
+
 
 1. **Open an image** – click *Open Image…* (⌘O) or drop a photo onto the window.
 2. **Choose the shape** – Original, Square or Circle. For square and circle, drag the frame on the thumbnail and use *Crop zoom* to pick the part you want.
@@ -168,7 +245,7 @@ Apps you build yourself don't trigger the Gatekeeper warning on your own Mac.
 
 ## Privacy
 
-CraftDora never sends anything over the internet. Your images are processed only on your own device – in the Mac app or inside your browser – and are never uploaded anywhere. The only data it stores is your stitching progress and a few preferences: the Mac app keeps them in `~/Library/Application Support/CraftDora/Progress`, the web version in your browser's local storage.
+CraftDora never sends anything over the internet. Your images are processed only on your own device – in the Mac app or inside your browser – and are never uploaded anywhere. The only data it stores is your progress, your recent projects, your paint stash and a few preferences: the Mac app keeps them in `~/Library/Application Support/CraftDora/Progress`, the web version in your browser's storage (local storage and IndexedDB).
 
 ## How CraftDora was made
 
@@ -186,6 +263,7 @@ CraftDora is free, and it will stay free. I'm an independent photographer, not a
 
   On Instagram, tag **[@zsolthoffmanncom](https://www.instagram.com/zsolthoffmanncom)** and use the hashtag **#CraftDora**, so I can find and admire your work.
 - 💬 **Tell a friend** or share it in your favourite cross-stitch group.
+- ☕ **[Buy me a coffee](https://buymeacoffee.com/zsolthoffmann)** – if you find CraftDora useful in your work and you are able to, you can support me with the price of a coffee.
 
 For someone working on their own, every mention means a lot. Thank you!
 
