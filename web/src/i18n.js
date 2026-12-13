@@ -28,6 +28,9 @@ const STR = {
   imageMissing: ['The photo of this project is no longer stored in this browser – please open it again.', 'Ennek a projektnek a fotója már nincs tárolva ebben a böngészőben – kérlek, nyisd meg újra.'],
 
   // ---- workspace, shared
+  resetLayout: ['Reset panel layout', 'Panelek alaphelyzetbe'], layoutResetDone: ['Panels are back in their places.', 'A panelek visszakerültek a helyükre.'],
+  printError: ['This chart is too large to print in this browser. Try a smaller width, or export a PNG.', 'Ez a minta túl nagy ahhoz, hogy ez a böngésző kinyomtassa. Próbáld kisebb szélességgel, vagy exportálj PNG-t.'],
+  tulipHint: ['Psst – the tulip keeps a secret. Try tapping it five times in a row.', 'Psszt – a tulipán titkot rejt. Koppints rá ötször egymás után.'],
   collapse: ['Fold / unfold', 'Összecsukás / kinyitás'], closePanel: ['Close panel', 'Panel bezárása'],
   open: ['Open photo…', 'Fotó megnyitása…'],
   dropHint: ['…or drop a photo anywhere. Everything stays on your device.', '…vagy húzz ide egy fotót. Minden a saját eszközödön marad.'],

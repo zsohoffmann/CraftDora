@@ -152,10 +152,10 @@ function renderStitched(p) {
 }
 
 /** Printable A4 pages (150 dpi): overview + key, then the chart in 40 × 60 pieces. */
-function renderPrintPages(p, colored, title) {
+/** emit(canvas) is called for every page as soon as it is drawn (pages are not kept, to save memory on tablets). */
+function renderPrintPages(p, colored, title, emit) {
   const W = 1240, H = 1754, m = 70, colsPer = 40, rowsPer = 60, cell = 25;
   const pagesX = Math.ceil(p.w / colsPer), pagesY = Math.ceil(p.h / rowsPer), total = 1 + pagesX * pagesY;
-  const pages = [];
   const footer = (x, n) => {
     x.save(); x.textBaseline = 'alphabetic'; x.fillStyle = '#888'; x.font = `16px ${FONT}`; x.textAlign = 'right';
     x.fillText(`${n} / ${total}`, W - m, H - 40); x.restore();
@@ -193,7 +193,7 @@ function renderPrintPages(p, colored, title) {
       x.strokeStyle = '#555'; x.lineWidth = 1; x.strokeRect(lx + 0.5, ly + 0.5, 23, 23);
       x.fillStyle = '#000'; x.font = `17px ${FONT}`; x.fillText(legendLabel(p, i, 24), lx + 34, ly + 3);
     });
-    footer(x, 1); pages.push(c);
+    footer(x, 1); emit(c);
   }
   // ---- pattern pages
   const tiles = p.palette.map((col, i) => cellTile(col, symbol(i), colored, cell));
@@ -224,8 +224,8 @@ function renderPrintPages(p, colored, title) {
     x.textAlign = 'right';
     for (let r = Math.ceil((r0 + 1) / 10) * 10; r <= r1; r += 10) x.fillText(String(r), gx - 8, gy + (r - r0) * cell + 5);
     x.textAlign = 'left';
-    footer(x, n++); pages.push(c);
+    footer(x, n++); emit(c);
   }
-  return pages;
+  return total;
 }
 

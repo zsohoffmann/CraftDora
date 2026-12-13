@@ -24,6 +24,7 @@ function init() {
   initEasterEgg();
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
   $$('.aboutBtn').forEach(b => b.addEventListener('click', () => $('#aboutDlg').showModal()));
+  $('#resetLayout').addEventListener('click', () => { Panels.reset(); toast(t('layoutResetDone')); });
   $('#aboutClose').addEventListener('click', () => $('#aboutDlg').close());
 
   // workspace toolbar
@@ -67,7 +68,7 @@ function init() {
     if (k === '+' || k === '=') Stage.zoomAt(1.25);
     else if (k === '-') Stage.zoomAt(0.8);
     else if (k === '0') Stage.fit();
-    else if (k === ' ' && !e.repeat) { Stage.space = true; e.preventDefault(); }
+    else if (k === ' ' && !e.repeat && (e.target === document.body || e.target.closest('#stage'))) { Stage.space = true; e.preventDefault(); }
   });
   window.addEventListener('keyup', e => { if (e.key === ' ') Stage.space = false; });
 

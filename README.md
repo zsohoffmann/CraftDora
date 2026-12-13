@@ -81,7 +81,7 @@ Every export (PNG and printed pages) carries a small grey “Made with CraftDora
 ## Studio features (web)
 
 - **Start screen** with recent projects (thumbnail, progress) – reopen a project and carry on where you left off. Projects, photos and progress are stored only in your browser.
-- **The whole window is your canvas**; settings live in floating panels that you can drag, fold away and close – their positions are remembered.
+- **The whole window is your canvas**; settings live in floating panels that you can drag, fold away and close – their positions are remembered, and one button puts them all back in place.
 - **Touch-friendly** – pinch to zoom, two fingers to move, one finger to mark, a bottom toolbar within thumb reach; on phones the panels open as bottom sheets. Works well on iPad.
 - Light and dark mode (automatic or manual), English and Hungarian (automatic or manual).
 

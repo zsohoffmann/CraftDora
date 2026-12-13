@@ -13,13 +13,19 @@ CRAFTS.stitch = (() => {
   const S = C.S;
   let pattern = null, patKey = '', renders = {}, done = null, doneCounts = [], undo = [], progKey = '', stroke = null, regionStart = -1;
   let timer = 0, gen = 0;
-  const base = mkCanvas(1, 1), over = mkCanvas(1, 1), wrap = document.createElement('div');
-  wrap.className = 'sheet'; base.className = 'layer'; over.className = 'layer'; wrap.append(base, over);
+  const over = mkCanvas(1, 1), wrap = document.createElement('div');
+  wrap.className = 'sheet'; over.className = 'layer';
 
+  /** Frees the cached renders' pixel memory (Safari limits the total canvas size). */
+  function freeRenders() {
+    for (const v of Object.values(renders)) { const c = v && (v.base || v); if (c && c.width !== undefined) c.width = c.height = 0; }
+    renders = {};
+  }
   C.cropAspect = () => S.shape === 'original' ? null : 1;
   C.cropCircle = () => S.shape === 'circle';
   C.ctlLabel = k => k === 'width' && S.shape === 'circle' ? t('diameter') : null;
   C.hasResult = () => !!pattern;
+  C.progressKey = () => pattern && done && done.some(v => v) ? 'p:' + progKey : '';
   C.canMark = () => !!pattern && S.view === 'progress';
   C.settingsSnapshot = () => Object.assign(Object.fromEntries(Object.keys(DEF).map(k => [k, S[k]])), { view: S.view });
   C.applySettings = o => { for (const k of Object.keys(DEF)) if (o[k] !== undefined) S[k] = o[k]; S.view = o.view || 'pattern'; syncControls(); };
@@ -32,10 +38,10 @@ CRAFTS.stitch = (() => {
   }
   C.enter = () => {
     Object.assign(S, DEF, store.get('settings', {}), { view: 'pattern', highlight: null });
-    pattern = null; patKey = ''; renders = {}; done = null; undo = [];
+    pattern = null; patKey = ''; freeRenders(); done = null; undo = [];
     syncControls(); updateLists(); updateTools();
   };
-  C.leave = () => { clearTimeout(timer); gen++; setStatus(''); };
+  C.leave = () => { clearTimeout(timer); gen++; setStatus(''); busy(false); freeRenders(); };
   C.newImage = () => { S.cropX = 0.5; S.cropY = 0.5; S.cropZoom = 1; patKey = ''; syncControls(); Crop.draw(); C.regenerate(); };
 
   // ---------------------------------------------------------------- generation
@@ -49,7 +55,8 @@ CRAFTS.stitch = (() => {
     const my = ++gen, img = App.img;
     busy(true);
     requestAnimationFrame(() => setTimeout(() => {
-      if (my !== gen || App.craft !== C) return;
+      if (App.craft !== C) { busy(false); return; }
+      if (my !== gen) return;
       const crop = Crop.current();
       const key = JSON.stringify([App.imgId, S.width, S.colors, S.cleanup, S.dmc, S.shape, crop && [crop.x | 0, crop.y | 0, crop.w | 0], S.vivid, S.contrast, S.highlights, S.shadows]);
       try {
@@ -58,7 +65,7 @@ CRAFTS.stitch = (() => {
                                        vivid: S.vivid, contrast: S.contrast, highlights: S.highlights, shadows: S.shadows });
           patKey = key; loadProgress();
         }
-        renders = {};
+        freeRenders();
         C.showView();
         touchProject(renderCells(pattern, Math.max(1, Math.floor(320 / Math.max(pattern.w, pattern.h))), true, false, false));
       } catch (e) { console.error(e); showErr(String(e.message || e)); }
@@ -87,8 +94,8 @@ CRAFTS.stitch = (() => {
     if (!pattern) { Stage.clear(); updateLists(); return; }
     if (S.view === 'progress') {
       const r = getRender('progress');
-      base.width = over.width = r.base.width; base.height = over.height = r.base.height;
-      base.getContext('2d').drawImage(r.base, 0, 0);
+      over.width = r.base.width; over.height = r.base.height;
+      r.base.className = 'layer'; wrap.replaceChildren(r.base, over);
       wrap.style.width = r.base.width + 'px'; wrap.style.height = r.base.height + 'px';
       Stage.set(wrap, r.base.width, r.base.height, { pixelated: true, maxS: Math.max(2, 64 / r.cell) });
       redrawOverlay();
@@ -198,7 +205,7 @@ CRAFTS.stitch = (() => {
   C.toggleDone = () => { S.showDone = !S.showDone; store.set('showDone', S.showDone); if (pattern) redrawOverlay(); updateTools(); };
   C.clearHighlight = () => { S.highlight = null; redrawOverlay(); updateTools(); };
   C.onTheme = () => { if (S.view === 'progress' && pattern) redrawOverlay(); };
-  C.onLang = () => { renders = {}; if (pattern) C.showView(); else updateLists(); };
+  C.onLang = () => { freeRenders(); if (pattern) C.showView(); else updateLists(); };
 
   // ---------------------------------------------------------------- side lists
   function updateTools() {
@@ -262,7 +269,7 @@ CRAFTS.stitch = (() => {
   C.print = () => {
     if (!pattern) return;
     busy(true);
-    setTimeout(() => printPages(renderPrintPages(pattern, S.colored, App.imgName).map(c => ({ canvas: c })), 'a4'), 30);
+    setTimeout(() => printPages(emit => renderPrintPages(pattern, S.colored, App.imgName, c => emit(c, false)), 'a4'), 30);
   };
   function copyList() {
     if (!pattern) return;

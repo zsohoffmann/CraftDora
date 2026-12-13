@@ -35,6 +35,7 @@ const ICONS = {
   dropper: '<path d="m13.5 6.5 4 4"/><path d="M16 4a2.1 2.1 0 0 1 3 3l-2.2 2.3-3-3z"/><path d="m14.5 8-8.3 8.3-.9 2.9 2.9-.9 8.3-8.3"/>',
   trash: '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5"/>',
   coffee: '<path d="M4.5 9.5h12v4.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 10.5h1.2a2.4 2.4 0 0 1 0 4.8h-1.5"/><path d="M8.5 3.5c-.7 1 .7 1.6 0 2.8M12.5 3.5c-.7 1 .7 1.6 0 2.8"/>',
+  layoutReset: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4h4"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/>',
   pencil: '<path d="m4.5 19.5 3.8-.9L19 7.9 16.1 5 5.4 15.7z"/>',
 };
 function fillIcons(root = document) {
@@ -87,11 +88,14 @@ const idb = (() => {
   const db = () => dbp || (dbp = new Promise((res, rej) => {
     const r = indexedDB.open('craftdora', 1);
     r.onupgradeneeded = () => r.result.createObjectStore('images');
-    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    r.onsuccess = () => { const d = r.result; d.onclose = () => { dbp = null; }; res(d); };
+    r.onerror = () => { dbp = null; rej(r.error); };
   }));
-  const op = async (mode, f) => { const d = await db(); return new Promise((res, rej) => {
+  const once = async (mode, f) => { const d = await db(); return new Promise((res, rej) => {
     const tx = d.transaction('images', mode), rq = f(tx.objectStore('images'));
     tx.oncomplete = () => res(rq && rq.result); tx.onerror = tx.onabort = () => rej(tx.error); }); };
+  // a connection Safari closed in the background is reopened once
+  const op = async (mode, f) => { try { return await once(mode, f); } catch { dbp = null; return once(mode, f); } };
   return { put: (k, v) => op('readwrite', s => s.put(v, k)), get: k => op('readonly', s => s.get(k)), del: k => op('readwrite', s => s.delete(k)) };
 })();
 const MAX_PROJECTS = 12;
@@ -103,7 +107,12 @@ const Projects = {
     while (!store.set('projects', list) && list.length > 1) idb.del(list.pop().id).catch(() => {});
   },
   upsert(p) { const l = this.list().filter(q => q.id !== p.id); l.unshift(p); this.write(l); },
-  remove(id) { this.write(this.list().filter(q => q.id !== id)); idb.del(id).catch(() => {}); },
+  remove(id) {
+    const list = this.list(), gone = list.find(q => q.id === id), rest = list.filter(q => q.id !== id);
+    // saved progress belongs to the pattern; forget it when no other project uses the same pattern
+    if (gone && gone.progKey && !rest.some(q => q.progKey === gone.progKey)) { try { localStorage.removeItem(LS + gone.progKey); } catch {} }
+    this.write(rest); idb.del(id).catch(() => {});
+  },
 };
 
 // ---------------------------------------------------------------- app state
@@ -129,8 +138,9 @@ function cycleTheme() {
 /** Easter egg: tap the tulip five times to unlock the hidden “lavender door” theme (it then joins the theme button's cycle). */
 function initEasterEgg() {
   let taps = [];
-  $$('img.appIcon').forEach(im => im.addEventListener('click', () => {
-    const now = Date.now(); taps = taps.filter(x => now - x < 2500); taps.push(now);
+  $$('img.appIcon').forEach(im => im.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    const now = Date.now(); taps = taps.filter(x => now - x < 3000); taps.push(now);
     if (taps.length < 5) return;
     taps = [];
     const first = !store.get('lavender', false);
@@ -157,7 +167,7 @@ function applyI18n() {
   $$('[data-ctl]').forEach(updateCtl);
   applyTheme();
   if (!$('#home').hidden) renderHome();
-  if (App.craft) { setCraftLabels(); App.craft.onLang(); }
+  if (App.craft) { setCraftLabels(); App.craft.onLang(); updateWorkChrome(); }
 }
 
 // ---------------------------------------------------------------- slider controls
@@ -206,7 +216,7 @@ const Stage = {
   el: null, content: null, s: 1, tx: 0, ty: 0, w: 0, h: 0, fitS: 1, panTool: false, space: false,
   init() {
     this.el = $('#stage'); this.content = $('#content');
-    const ptrs = new Map(); let pinch = null, pan = null, marking = false, tap = null;
+    const ptrs = this.ptrs = new Map(); let pinch = null, pan = null, marking = false, tap = null;
     const el = this.el;
     const startPinch = () => {
       const [a, b] = [...ptrs.values()];
@@ -258,8 +268,9 @@ const Stage = {
     }, { passive: false });
     // Safari trackpad pinch
     let gs = 1;
+    // (on iPhone/iPad the same pinch also arrives as pointers – those are handled above)
     el.addEventListener('gesturestart', e => { e.preventDefault(); gs = 1; });
-    el.addEventListener('gesturechange', e => { e.preventDefault(); this.zoomAt(e.scale / gs, e.clientX, e.clientY); gs = e.scale; });
+    el.addEventListener('gesturechange', e => { e.preventDefault(); if (ptrs.size) return; this.zoomAt(e.scale / gs, e.clientX, e.clientY); gs = e.scale; });
     window.addEventListener('resize', () => { if (this.w && this.autoFit) this.fit(); });
   },
   clampS(s) { return Math.min(Math.max(s, this.fitS * 0.4, 0.02), Math.max(this.fitS * 2, this.maxS || 4)); },
@@ -372,6 +383,12 @@ const Panels = {
     if (open) el.style.zIndex = ++this.z;
     this.layout();
   },
+  /** Puts every panel back to its default place and size (all crafts). */
+  reset() {
+    this.state = {}; this.save(); this.mobileOpen = null;
+    $$('.panel').forEach(el => { el.style.zIndex = ''; el.style.maxHeight = ''; });
+    if (App.craft) { this.layout(); Stage.fit(); }
+  },
   init() {
     $$('.panel').forEach(el => {
       const head = el.querySelector('header');
@@ -458,15 +475,19 @@ const Crop = {
 function decodeImage(blob) {
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(blob), im = new Image();
-    im.onload = () => res(im); im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('decode')); };
+    im.onload = () => { URL.revokeObjectURL(url); res(im); }; im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('decode')); };
     im.src = url;
   });
 }
 const newId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+let loadToken = 0;
 async function loadFile(file) {
   if (!file || !App.craft) return;
+  const my = ++loadToken, craft = App.craft;
   let im;
-  try { im = await decodeImage(file); } catch { showErr(t('openError')); return; }
+  try { im = await decodeImage(file); } catch { if (my === loadToken) showErr(t('openError')); return; }
+  if (my !== loadToken || App.craft !== craft) return;
+  saveProjectNow();
   showErr('');
   App.img = im; App.imgId++; App.imgName = (file.name || t('untitled')).replace(/\.[^.]+$/, '');
   const now = Date.now();
@@ -477,26 +498,42 @@ async function loadFile(file) {
 }
 async function openProject(p) {
   enterCraft(p.craft);
-  App.project = Object.assign({}, p); App.imgName = p.name;
+  const my = ++loadToken, craft = App.craft, project = App.project = Object.assign({}, p);
+  App.imgName = p.name;
   App.craft.applySettings(p.settings || {});
   updateWorkChrome();
-  let blob = null;
+  let blob = null, im = null;
   try { blob = await idb.get(p.id); } catch {}
+  const stale = () => my !== loadToken || App.craft !== craft || App.project !== project;
+  if (stale()) return;
   if (!blob) { showErr(t('imageMissing')); App.project = null; updateWorkChrome(); return; }
-  try { App.img = await decodeImage(blob); App.imgId++; } catch { showErr(t('openError')); return; }
+  try { im = await decodeImage(blob); } catch { if (!stale()) showErr(t('openError')); return; }
+  if (stale()) return;
+  App.img = im; App.imgId++;
   App.craft.regenerate();
   updateWorkChrome();
 }
 let projTimer = 0;
+/** Writes the pending project save at once (before switching project, craft or screen). */
+function saveProjectNow() {
+  if (!projTimer) return;
+  clearTimeout(projTimer); projTimer = 0;
+  const p = App.project;
+  if (!p || !App.img || p.noImage || !App.craft) return;
+  p.settings = App.craft.settingsSnapshot(); p.pct = App.craft.progressPct(); p.progKey = App.craft.progressKey(); p.updated = Date.now();
+  Projects.upsert(p);
+}
 /** Saves the current project (settings, thumbnail, progress) to the recent list – debounced. */
 function touchProject(thumbCanvas) {
   if (!App.project || !App.img || App.project.noImage) return;
   if (thumbCanvas) App.project.thumb = makeThumb(thumbCanvas);
   clearTimeout(projTimer);
   projTimer = setTimeout(() => {
+    projTimer = 0;
     if (!App.project) return;
     App.project.settings = App.craft.settingsSnapshot();
     App.project.pct = App.craft.progressPct();
+    App.project.progKey = App.craft.progressKey();
     App.project.updated = Date.now();
     Projects.upsert(App.project);
   }, 400);
@@ -551,7 +588,8 @@ function updateWorkChrome() {
   Crop.draw();
 }
 function enterCraft(id) {
-  if (App.craft && App.craft.leave) App.craft.leave();
+  loadToken++;
+  if (App.craft) { saveProjectNow(); if (App.craft.leave) App.craft.leave(); }
   App.craft = CRAFTS[id]; App.img = null; App.project = null; App.imgName = '';
   $('#home').hidden = true; $('#work').hidden = false; $('#work').dataset.craft = id;
   $(`#${App.craft.panelId} .imgSlot`).appendChild($('#imageBlock'));
@@ -566,14 +604,18 @@ function enterCraft(id) {
   updateWorkChrome();
 }
 function goHome() {
-  if (App.craft) { touchProject(); if (App.craft.leave) App.craft.leave(); }
+  loadToken++;
+  if (App.craft) { touchProject(); saveProjectNow(); if (App.craft.leave) App.craft.leave(); }
   App.craft = null; App.img = null; App.project = null;
   $('#work').hidden = true; $('#home').hidden = false;
   renderHome();
 }
 /** Navigation with history, so the browser's Back button (and the iPad swipe) returns to the start screen. */
 function go(craft, project) {
-  try { history.pushState({ craft }, '', '#' + craft); } catch {}
+  try {
+    if (history.state && history.state.craft) history.replaceState({ craft }, '', '#' + craft);
+    else history.pushState({ craft }, '', '#' + craft);
+  } catch {}
   if (project) openProject(project); else enterCraft(craft);
 }
 
@@ -582,19 +624,26 @@ function download(canvas, name) {
   canvas.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png');
 }
 const safeName = s => (s || 'craftdora').replace(/[\\/:*?"<>|]+/g, '_');
-/** Prints full-page images: pages = [{canvas, landscape}], paper 'a4' | 'a3'. Landscape pages are turned to portrait. */
-function printPages(pages, paper = 'a4') {
+/**
+ * Prints full-page images. produce(emit) draws the pages and calls emit(canvas, landscape) for each;
+ * every page is turned into an image at once and its canvas freed, so long charts also print on tablets.
+ * Landscape pages are turned to portrait. paper: 'a4' | 'a3'.
+ */
+function printPages(produce, paper = 'a4') {
   const [mw, mh] = paper === 'a3' ? [297, 420] : [210, 297];
   $('#pageStyle').textContent = `@media print { @page { size: ${paper === 'a3' ? 'A3' : 'A4'}; margin: 0; } #printRoot img { width: ${mw}mm; height: ${mh}mm; } }`;
   const root = $('#printRoot'); root.innerHTML = '';
-  let loaded = 0;
-  pages.forEach(pg => {
-    let c = pg.canvas || pg;
-    if (pg.landscape) { const r = mkCanvas(c.height, c.width), x = r.getContext('2d'); x.translate(r.width, 0); x.rotate(Math.PI / 2); x.drawImage(c, 0, 0); c = r; }
-    const im = new Image();
-    im.onload = () => { if (++loaded === pages.length) { busy(false); window.print(); } };
-    im.src = c.toDataURL('image/png'); root.appendChild(im);
-  });
+  const imgs = [];
+  try {
+    produce((c, landscape) => {
+      let src = c;
+      if (landscape) { src = mkCanvas(c.height, c.width); const x = src.getContext('2d'); x.translate(src.width, 0); x.rotate(Math.PI / 2); x.drawImage(c, 0, 0); c.width = 0; }
+      const im = new Image(); im.src = src.toDataURL('image/png'); src.width = 0;
+      root.appendChild(im); imgs.push(im);
+    });
+  } catch (e) { console.error(e); root.innerHTML = ''; busy(false); showErr(t('printError')); return; }
+  Promise.all(imgs.map(im => im.decode ? im.decode().catch(() => {}) : Promise.resolve()))
+    .then(() => { busy(false); window.print(); });
 }
 async function copyText(text, btn) {
   try { await navigator.clipboard.writeText(text); }

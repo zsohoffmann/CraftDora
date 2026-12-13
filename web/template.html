@@ -114,7 +114,12 @@ button.on, button.ghost.on { background: var(--card-2); box-shadow: inset 0 0 0 
 .seg button.sel { background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.12); font-weight: 600; }
 .seg.full { display: flex; } .seg.full button { flex: 1; padding: 0 6px; }
 select, input[type=text] {
-  font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line-2); border-radius: 10px; min-height: 44px; padding: 0 10px;
+  font: inherit; color: var(--ink); background-color: var(--card); border: 1px solid var(--line-2); border-radius: 10px; min-height: 44px; padding: 0 10px;
+}
+select {
+  -webkit-appearance: none; appearance: none; padding-right: 34px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a7a6c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 11px center; background-size: 14px 14px;
 }
 input[type=text] { width: 100%; }
 input[type=color] { width: 44px; height: 44px; border: 1px solid var(--line-2); border-radius: 10px; padding: 3px; background: var(--card); cursor: pointer; }
@@ -148,6 +153,7 @@ details[open] > summary .chev { transform: rotate(90deg); }
 .home-top { display: flex; align-items: center; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand img { width: 40px; height: 40px; image-rendering: pixelated; }
+img.appIcon { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .brand b { font-family: var(--serif); font-size: 23px; font-weight: 600; }
 .prefs { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .prefs select { min-height: 40px; font-size: 13px; }
@@ -207,11 +213,11 @@ dialog .coffee-note { margin: 12px 0; }
 #emptyState p { color: var(--muted); margin: 0 0 18px; }
 #emptyState .art svg { width: 120px; height: 80px; }
 .float { position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); z-index: 20; }
-#topLeft { left: max(12px, env(safe-area-inset-left)); top: max(12px, env(safe-area-inset-top)); display: flex; align-items: center; gap: 2px; padding: 3px 12px 3px 3px; max-width: calc(100vw - 210px); }
+#topLeft { left: max(12px, env(safe-area-inset-left)); top: max(12px, env(safe-area-inset-top)); display: flex; align-items: center; gap: 2px; padding: 3px 12px 3px 3px; max-width: calc(100vw - 262px); }
 #topLeft .title { font-family: var(--serif); font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 6px; }
 #topLeft .sub { color: var(--muted); font-size: 12px; white-space: nowrap; margin-left: 8px; }
 #topRight { right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); display: flex; gap: 2px; padding: 3px; }
-#topRight select { min-height: 44px; border: 0; background: transparent; font-size: 13px; }
+#topRight select { min-height: 44px; border: 0; background-color: transparent; font-size: 13px; padding-left: 12px; }
 #toolbar {
   left: 50%; transform: translateX(-50%); bottom: max(12px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 4px; padding: 5px;
   max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none; border-radius: 16px;
@@ -281,7 +287,7 @@ dialog p { margin: 8px 0; }
   .panel.collapsed .body { display: block; }
   #toolbar .lbl-wide, #toolbar .sep, #zoomIn, #zoomOut, #zoomPct { display: none; }
   #toolbar { gap: 2px; }
-  #topRight select { max-width: 74px; }
+  #topRight select { max-width: 82px; }
   #toolbar .seg button { padding: 0 10px; }
   #topLeft .sub { display: none; }
   .crafts { grid-template-columns: 1fr; }
@@ -361,6 +367,7 @@ dialog p { margin: 8px 0; }
   <div id="topRight" class="float">
     <select class="langSel" aria-label="Language"><option value="auto" data-i18n="langAutoShort"></option><option value="en">EN</option><option value="hu">HU</option></select>
     <button class="ghost icon themeBtn" data-i18n-title="theme"><svg class="i" data-icon="theme"></svg></button>
+    <button class="ghost icon" id="resetLayout" data-i18n-title="resetLayout"><svg class="i" data-icon="layoutReset"></svg></button>
     <button class="ghost icon aboutBtn" data-i18n-title="about"><svg class="i" data-icon="info"></svg></button>
   </div>
   <div id="status" class="float" hidden></div>
@@ -562,6 +569,7 @@ dialog p { margin: 8px 0; }
   <p>© 2026 Zsolt Hoffmann · <a href="https://zsolthoffmann.com" target="_blank" rel="noopener">zsolthoffmann.com</a> · <a href="https://www.instagram.com/zsolthoffmanncom" target="_blank" rel="noopener">@zsolthoffmanncom</a> · <a href="https://github.com/zsohoffmann/CraftDora" target="_blank" rel="noopener">GitHub</a></p>
   <p class="coffee-note"><svg class="i" data-icon="coffee"></svg><span data-i18n-html="coffeeNote"></span></p>
   <p class="small muted" data-i18n="aboutLegal"></p>
+  <p class="small muted" data-i18n="tulipHint" style="font-style:italic"></p>
   <div style="text-align:right"><button class="primary" id="aboutClose">OK</button></div>
 </dialog>
 

@@ -13,13 +13,19 @@ CRAFTS.pbn = (() => {
   const S = C.S, LONG = 2400;
   let R = null, rKey = '', renders = {}, painted = null, undo = [], progKey = '', stroke = null, tapReg = -1, paintedPerColor = [];
   let timer = 0, gen = 0, rafPending = false;
-  const fill = mkCanvas(1, 1), lines = mkCanvas(1, 1), wrap = document.createElement('div');
+  const gridC = mkCanvas(1, 1), fill = mkCanvas(1, 1), lines = mkCanvas(1, 1), wrap = document.createElement('div');
   wrap.className = 'sheet'; fill.className = 'layer'; lines.className = 'layer'; wrap.append(fill, lines);
 
   const size = () => App.img ? pbnSize(S.preset, S.orient, App.img.width, App.img.height) : pbnSize(S.preset, S.orient, 1, 1);
+  /** Frees the cached renders' pixel memory (Safari limits the total canvas size). */
+  function freeRenders() {
+    for (const v of Object.values(renders)) { const c = v && (v.base || v); if (c && c.width !== undefined) c.width = c.height = 0; }
+    renders = {};
+  }
   C.cropAspect = () => size().aspect;
   C.cropCircle = () => false;
   C.hasResult = () => !!R;
+  C.progressKey = () => R && painted && painted.some(v => v) ? 'pbn:' + progKey : '';
   C.canMark = () => !!R && S.view === 'progress';
   C.settingsSnapshot = () => Object.assign(Object.fromEntries(Object.keys(DEF).map(k => [k, S[k]])), { view: S.view });
   C.applySettings = o => { for (const k of Object.keys(DEF)) if (o[k] !== undefined) S[k] = o[k]; S.view = o.view || 'pattern'; syncControls(); };
@@ -37,10 +43,10 @@ CRAFTS.pbn = (() => {
   }
   C.enter = () => {
     Object.assign(S, DEF, store.get('pbnSettings', {}), { view: 'pattern', highlight: null });
-    R = null; rKey = ''; renders = {}; painted = null; undo = [];
+    R = null; rKey = ''; freeRenders(); painted = null; undo = [];
     syncControls(); updateLists(); updateTools();
   };
-  C.leave = () => { clearTimeout(timer); gen++; setStatus(''); };
+  C.leave = () => { clearTimeout(timer); gen++; setStatus(''); busy(false); freeRenders(); };
   C.newImage = () => {
     S.cropX = 0.5; S.cropY = 0.5; S.cropZoom = 1; rKey = '';
     S.orient = App.img.width > App.img.height ? 'landscape' : 'portrait';
@@ -59,7 +65,8 @@ CRAFTS.pbn = (() => {
     const my = ++gen, img = App.img;
     busy(true);
     requestAnimationFrame(() => setTimeout(() => {
-      if (my !== gen || App.craft !== C) return;
+      if (App.craft !== C) { busy(false); return; }
+      if (my !== gen) return;
       const crop = Crop.current(), paints = usingStash() ? Stash.forMatching() : null;
       const key = JSON.stringify([App.imgId, S.preset, S.orient, crop && [crop.x | 0, crop.y | 0, crop.w | 0, crop.h | 0], S.pColors, S.pDetail,
         paints && paints.map(p => p.hex + p.name), S.pVivid, S.pContrast, S.pHighlights, S.pShadows]);
@@ -68,7 +75,7 @@ CRAFTS.pbn = (() => {
           R = makePaintByNumbers(img, { crop, colors: S.pColors, detail: S.pDetail, paints,
                                         vivid: S.pVivid, contrast: S.pContrast, highlights: S.pHighlights, shadows: S.pShadows });
           rKey = key; loadProgress();
-          renders = {};
+          freeRenders();
         }
         C.showView();
         touchProject(renderPbnPainted(R, 320, false));
@@ -132,7 +139,7 @@ CRAFTS.pbn = (() => {
       if (painted[r]) { const v = S.showDone ? pal[c] : dim; return hl !== null && c !== hl ? mix(v, dim, 0.6) : v; }
       if (hl === null) return white;
       return c === hl ? mix(white, pal[c], 0.5) : mix(white, dim, 0.78);
-    });
+    }, gridC);
     const fx = fill.getContext('2d');
     fx.imageSmoothingEnabled = false; fx.clearRect(0, 0, fill.width, fill.height); fx.drawImage(grid, 0, 0, fill.width, fill.height);
     const lx = lines.getContext('2d'); lx.clearRect(0, 0, lines.width, lines.height);
@@ -178,7 +185,7 @@ CRAFTS.pbn = (() => {
   C.toggleDone = () => { S.showDone = !S.showDone; store.set('pbnShowDone', S.showDone); redrawProgress(); updateTools(); };
   C.clearHighlight = () => { S.highlight = null; redrawProgress(); updateLists(); };
   C.onTheme = () => redrawProgress();
-  C.onLang = () => { syncControls(); renders = {}; if (R) C.showView(); else updateLists(); };
+  C.onLang = () => { syncControls(); freeRenders(); if (R) C.showView(); else updateLists(); };
 
   // ---------------------------------------------------------------- side lists
   function updateTools() {
@@ -245,7 +252,7 @@ CRAFTS.pbn = (() => {
   C.print = () => {
     if (!R) return;
     busy(true);
-    setTimeout(() => { const r = renderPbnPrintPages(R, App.imgName, infoLine(), S.paper); printPages(r.pages, r.paper); }, 30);
+    setTimeout(() => printPages(emit => renderPbnPrintPages(R, App.imgName, infoLine(), S.paper).pages.forEach(p => emit(p.canvas, p.landscape)), S.paper), 30);
   };
   function copyList() {
     if (!R) return;

@@ -114,7 +114,12 @@ button.on, button.ghost.on { background: var(--card-2); box-shadow: inset 0 0 0 
 .seg button.sel { background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.12); font-weight: 600; }
 .seg.full { display: flex; } .seg.full button { flex: 1; padding: 0 6px; }
 select, input[type=text] {
-  font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line-2); border-radius: 10px; min-height: 44px; padding: 0 10px;
+  font: inherit; color: var(--ink); background-color: var(--card); border: 1px solid var(--line-2); border-radius: 10px; min-height: 44px; padding: 0 10px;
+}
+select {
+  -webkit-appearance: none; appearance: none; padding-right: 34px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a7a6c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 11px center; background-size: 14px 14px;
 }
 input[type=text] { width: 100%; }
 input[type=color] { width: 44px; height: 44px; border: 1px solid var(--line-2); border-radius: 10px; padding: 3px; background: var(--card); cursor: pointer; }
@@ -148,6 +153,7 @@ details[open] > summary .chev { transform: rotate(90deg); }
 .home-top { display: flex; align-items: center; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand img { width: 40px; height: 40px; image-rendering: pixelated; }
+img.appIcon { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .brand b { font-family: var(--serif); font-size: 23px; font-weight: 600; }
 .prefs { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .prefs select { min-height: 40px; font-size: 13px; }
@@ -207,11 +213,11 @@ dialog .coffee-note { margin: 12px 0; }
 #emptyState p { color: var(--muted); margin: 0 0 18px; }
 #emptyState .art svg { width: 120px; height: 80px; }
 .float { position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); z-index: 20; }
-#topLeft { left: max(12px, env(safe-area-inset-left)); top: max(12px, env(safe-area-inset-top)); display: flex; align-items: center; gap: 2px; padding: 3px 12px 3px 3px; max-width: calc(100vw - 210px); }
+#topLeft { left: max(12px, env(safe-area-inset-left)); top: max(12px, env(safe-area-inset-top)); display: flex; align-items: center; gap: 2px; padding: 3px 12px 3px 3px; max-width: calc(100vw - 262px); }
 #topLeft .title { font-family: var(--serif); font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 6px; }
 #topLeft .sub { color: var(--muted); font-size: 12px; white-space: nowrap; margin-left: 8px; }
 #topRight { right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); display: flex; gap: 2px; padding: 3px; }
-#topRight select { min-height: 44px; border: 0; background: transparent; font-size: 13px; }
+#topRight select { min-height: 44px; border: 0; background-color: transparent; font-size: 13px; padding-left: 12px; }
 #toolbar {
   left: 50%; transform: translateX(-50%); bottom: max(12px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 4px; padding: 5px;
   max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none; border-radius: 16px;
@@ -281,7 +287,7 @@ dialog p { margin: 8px 0; }
   .panel.collapsed .body { display: block; }
   #toolbar .lbl-wide, #toolbar .sep, #zoomIn, #zoomOut, #zoomPct { display: none; }
   #toolbar { gap: 2px; }
-  #topRight select { max-width: 74px; }
+  #topRight select { max-width: 82px; }
   #toolbar .seg button { padding: 0 10px; }
   #topLeft .sub { display: none; }
   .crafts { grid-template-columns: 1fr; }
@@ -361,6 +367,7 @@ dialog p { margin: 8px 0; }
   <div id="topRight" class="float">
     <select class="langSel" aria-label="Language"><option value="auto" data-i18n="langAutoShort"></option><option value="en">EN</option><option value="hu">HU</option></select>
     <button class="ghost icon themeBtn" data-i18n-title="theme"><svg class="i" data-icon="theme"></svg></button>
+    <button class="ghost icon" id="resetLayout" data-i18n-title="resetLayout"><svg class="i" data-icon="layoutReset"></svg></button>
     <button class="ghost icon aboutBtn" data-i18n-title="about"><svg class="i" data-icon="info"></svg></button>
   </div>
   <div id="status" class="float" hidden></div>
@@ -562,6 +569,7 @@ dialog p { margin: 8px 0; }
   <p>© 2026 Zsolt Hoffmann · <a href="https://zsolthoffmann.com" target="_blank" rel="noopener">zsolthoffmann.com</a> · <a href="https://www.instagram.com/zsolthoffmanncom" target="_blank" rel="noopener">@zsolthoffmanncom</a> · <a href="https://github.com/zsohoffmann/CraftDora" target="_blank" rel="noopener">GitHub</a></p>
   <p class="coffee-note"><svg class="i" data-icon="coffee"></svg><span data-i18n-html="coffeeNote"></span></p>
   <p class="small muted" data-i18n="aboutLegal"></p>
+  <p class="small muted" data-i18n="tulipHint" style="font-style:italic"></p>
   <div style="text-align:right"><button class="primary" id="aboutClose">OK</button></div>
 </dialog>
 
@@ -732,6 +740,9 @@ const STR = {
   imageMissing: ['The photo of this project is no longer stored in this browser – please open it again.', 'Ennek a projektnek a fotója már nincs tárolva ebben a böngészőben – kérlek, nyisd meg újra.'],
 
   // ---- workspace, shared
+  resetLayout: ['Reset panel layout', 'Panelek alaphelyzetbe'], layoutResetDone: ['Panels are back in their places.', 'A panelek visszakerültek a helyükre.'],
+  printError: ['This chart is too large to print in this browser. Try a smaller width, or export a PNG.', 'Ez a minta túl nagy ahhoz, hogy ez a böngésző kinyomtassa. Próbáld kisebb szélességgel, vagy exportálj PNG-t.'],
+  tulipHint: ['Psst – the tulip keeps a secret. Try tapping it five times in a row.', 'Psszt – a tulipán titkot rejt. Koppints rá ötször egymás után.'],
   collapse: ['Fold / unfold', 'Összecsukás / kinyitás'], closePanel: ['Close panel', 'Panel bezárása'],
   open: ['Open photo…', 'Fotó megnyitása…'],
   dropHint: ['…or drop a photo anywhere. Everything stays on your device.', '…vagy húzz ide egy fotót. Minden a saját eszközödön marad.'],
@@ -1132,10 +1143,10 @@ function renderStitched(p) {
 }
 
 /** Printable A4 pages (150 dpi): overview + key, then the chart in 40 × 60 pieces. */
-function renderPrintPages(p, colored, title) {
+/** emit(canvas) is called for every page as soon as it is drawn (pages are not kept, to save memory on tablets). */
+function renderPrintPages(p, colored, title, emit) {
   const W = 1240, H = 1754, m = 70, colsPer = 40, rowsPer = 60, cell = 25;
   const pagesX = Math.ceil(p.w / colsPer), pagesY = Math.ceil(p.h / rowsPer), total = 1 + pagesX * pagesY;
-  const pages = [];
   const footer = (x, n) => {
     x.save(); x.textBaseline = 'alphabetic'; x.fillStyle = '#888'; x.font = `16px ${FONT}`; x.textAlign = 'right';
     x.fillText(`${n} / ${total}`, W - m, H - 40); x.restore();
@@ -1173,7 +1184,7 @@ function renderPrintPages(p, colored, title) {
       x.strokeStyle = '#555'; x.lineWidth = 1; x.strokeRect(lx + 0.5, ly + 0.5, 23, 23);
       x.fillStyle = '#000'; x.font = `17px ${FONT}`; x.fillText(legendLabel(p, i, 24), lx + 34, ly + 3);
     });
-    footer(x, 1); pages.push(c);
+    footer(x, 1); emit(c);
   }
   // ---- pattern pages
   const tiles = p.palette.map((col, i) => cellTile(col, symbol(i), colored, cell));
@@ -1204,9 +1215,9 @@ function renderPrintPages(p, colored, title) {
     x.textAlign = 'right';
     for (let r = Math.ceil((r0 + 1) / 10) * 10; r <= r1; r += 10) x.fillText(String(r), gx - 8, gy + (r - r0) * cell + 5);
     x.textAlign = 'left';
-    footer(x, n++); pages.push(c);
+    footer(x, n++); emit(c);
   }
-  return pages;
+  return total;
 }
 
 // ===================================================================
@@ -1498,8 +1509,10 @@ function drawPbnLines(x, R, scale, ox, oy, opts = {}) {
 }
 
 /** Grid-resolution colour image: every pixel gets colourOf(regionIndex) → [r,g,b,a] 0…255 or null (transparent). */
-function pbnGridImage(R, colourOf) {
-  const c = mkCanvas(R.w, R.h), x = c.getContext('2d'), id = x.createImageData(R.w, R.h), d = id.data;
+function pbnGridImage(R, colourOf, into) {
+  const c = into || mkCanvas(R.w, R.h);
+  if (c.width !== R.w || c.height !== R.h) { c.width = R.w; c.height = R.h; }
+  const x = c.getContext('2d'), id = x.createImageData(R.w, R.h), d = id.data;
   const cache = new Array(R.nRegions);
   for (let i = 0, n = R.w * R.h; i < n; i++) {
     const r = R.comp[i]; let v = cache[r];
@@ -1666,6 +1679,7 @@ const ICONS = {
   dropper: '<path d="m13.5 6.5 4 4"/><path d="M16 4a2.1 2.1 0 0 1 3 3l-2.2 2.3-3-3z"/><path d="m14.5 8-8.3 8.3-.9 2.9 2.9-.9 8.3-8.3"/>',
   trash: '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5"/>',
   coffee: '<path d="M4.5 9.5h12v4.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 10.5h1.2a2.4 2.4 0 0 1 0 4.8h-1.5"/><path d="M8.5 3.5c-.7 1 .7 1.6 0 2.8M12.5 3.5c-.7 1 .7 1.6 0 2.8"/>',
+  layoutReset: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4h4"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/>',
   pencil: '<path d="m4.5 19.5 3.8-.9L19 7.9 16.1 5 5.4 15.7z"/>',
 };
 function fillIcons(root = document) {
@@ -1718,11 +1732,14 @@ const idb = (() => {
   const db = () => dbp || (dbp = new Promise((res, rej) => {
     const r = indexedDB.open('craftdora', 1);
     r.onupgradeneeded = () => r.result.createObjectStore('images');
-    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    r.onsuccess = () => { const d = r.result; d.onclose = () => { dbp = null; }; res(d); };
+    r.onerror = () => { dbp = null; rej(r.error); };
   }));
-  const op = async (mode, f) => { const d = await db(); return new Promise((res, rej) => {
+  const once = async (mode, f) => { const d = await db(); return new Promise((res, rej) => {
     const tx = d.transaction('images', mode), rq = f(tx.objectStore('images'));
     tx.oncomplete = () => res(rq && rq.result); tx.onerror = tx.onabort = () => rej(tx.error); }); };
+  // a connection Safari closed in the background is reopened once
+  const op = async (mode, f) => { try { return await once(mode, f); } catch { dbp = null; return once(mode, f); } };
   return { put: (k, v) => op('readwrite', s => s.put(v, k)), get: k => op('readonly', s => s.get(k)), del: k => op('readwrite', s => s.delete(k)) };
 })();
 const MAX_PROJECTS = 12;
@@ -1734,7 +1751,12 @@ const Projects = {
     while (!store.set('projects', list) && list.length > 1) idb.del(list.pop().id).catch(() => {});
   },
   upsert(p) { const l = this.list().filter(q => q.id !== p.id); l.unshift(p); this.write(l); },
-  remove(id) { this.write(this.list().filter(q => q.id !== id)); idb.del(id).catch(() => {}); },
+  remove(id) {
+    const list = this.list(), gone = list.find(q => q.id === id), rest = list.filter(q => q.id !== id);
+    // saved progress belongs to the pattern; forget it when no other project uses the same pattern
+    if (gone && gone.progKey && !rest.some(q => q.progKey === gone.progKey)) { try { localStorage.removeItem(LS + gone.progKey); } catch {} }
+    this.write(rest); idb.del(id).catch(() => {});
+  },
 };
 
 // ---------------------------------------------------------------- app state
@@ -1760,8 +1782,9 @@ function cycleTheme() {
 /** Easter egg: tap the tulip five times to unlock the hidden “lavender door” theme (it then joins the theme button's cycle). */
 function initEasterEgg() {
   let taps = [];
-  $$('img.appIcon').forEach(im => im.addEventListener('click', () => {
-    const now = Date.now(); taps = taps.filter(x => now - x < 2500); taps.push(now);
+  $$('img.appIcon').forEach(im => im.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    const now = Date.now(); taps = taps.filter(x => now - x < 3000); taps.push(now);
     if (taps.length < 5) return;
     taps = [];
     const first = !store.get('lavender', false);
@@ -1788,7 +1811,7 @@ function applyI18n() {
   $$('[data-ctl]').forEach(updateCtl);
   applyTheme();
   if (!$('#home').hidden) renderHome();
-  if (App.craft) { setCraftLabels(); App.craft.onLang(); }
+  if (App.craft) { setCraftLabels(); App.craft.onLang(); updateWorkChrome(); }
 }
 
 // ---------------------------------------------------------------- slider controls
@@ -1837,7 +1860,7 @@ const Stage = {
   el: null, content: null, s: 1, tx: 0, ty: 0, w: 0, h: 0, fitS: 1, panTool: false, space: false,
   init() {
     this.el = $('#stage'); this.content = $('#content');
-    const ptrs = new Map(); let pinch = null, pan = null, marking = false, tap = null;
+    const ptrs = this.ptrs = new Map(); let pinch = null, pan = null, marking = false, tap = null;
     const el = this.el;
     const startPinch = () => {
       const [a, b] = [...ptrs.values()];
@@ -1889,8 +1912,9 @@ const Stage = {
     }, { passive: false });
     // Safari trackpad pinch
     let gs = 1;
+    // (on iPhone/iPad the same pinch also arrives as pointers – those are handled above)
     el.addEventListener('gesturestart', e => { e.preventDefault(); gs = 1; });
-    el.addEventListener('gesturechange', e => { e.preventDefault(); this.zoomAt(e.scale / gs, e.clientX, e.clientY); gs = e.scale; });
+    el.addEventListener('gesturechange', e => { e.preventDefault(); if (ptrs.size) return; this.zoomAt(e.scale / gs, e.clientX, e.clientY); gs = e.scale; });
     window.addEventListener('resize', () => { if (this.w && this.autoFit) this.fit(); });
   },
   clampS(s) { return Math.min(Math.max(s, this.fitS * 0.4, 0.02), Math.max(this.fitS * 2, this.maxS || 4)); },
@@ -2003,6 +2027,12 @@ const Panels = {
     if (open) el.style.zIndex = ++this.z;
     this.layout();
   },
+  /** Puts every panel back to its default place and size (all crafts). */
+  reset() {
+    this.state = {}; this.save(); this.mobileOpen = null;
+    $$('.panel').forEach(el => { el.style.zIndex = ''; el.style.maxHeight = ''; });
+    if (App.craft) { this.layout(); Stage.fit(); }
+  },
   init() {
     $$('.panel').forEach(el => {
       const head = el.querySelector('header');
@@ -2089,15 +2119,19 @@ const Crop = {
 function decodeImage(blob) {
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(blob), im = new Image();
-    im.onload = () => res(im); im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('decode')); };
+    im.onload = () => { URL.revokeObjectURL(url); res(im); }; im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('decode')); };
     im.src = url;
   });
 }
 const newId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+let loadToken = 0;
 async function loadFile(file) {
   if (!file || !App.craft) return;
+  const my = ++loadToken, craft = App.craft;
   let im;
-  try { im = await decodeImage(file); } catch { showErr(t('openError')); return; }
+  try { im = await decodeImage(file); } catch { if (my === loadToken) showErr(t('openError')); return; }
+  if (my !== loadToken || App.craft !== craft) return;
+  saveProjectNow();
   showErr('');
   App.img = im; App.imgId++; App.imgName = (file.name || t('untitled')).replace(/\.[^.]+$/, '');
   const now = Date.now();
@@ -2108,26 +2142,42 @@ async function loadFile(file) {
 }
 async function openProject(p) {
   enterCraft(p.craft);
-  App.project = Object.assign({}, p); App.imgName = p.name;
+  const my = ++loadToken, craft = App.craft, project = App.project = Object.assign({}, p);
+  App.imgName = p.name;
   App.craft.applySettings(p.settings || {});
   updateWorkChrome();
-  let blob = null;
+  let blob = null, im = null;
   try { blob = await idb.get(p.id); } catch {}
+  const stale = () => my !== loadToken || App.craft !== craft || App.project !== project;
+  if (stale()) return;
   if (!blob) { showErr(t('imageMissing')); App.project = null; updateWorkChrome(); return; }
-  try { App.img = await decodeImage(blob); App.imgId++; } catch { showErr(t('openError')); return; }
+  try { im = await decodeImage(blob); } catch { if (!stale()) showErr(t('openError')); return; }
+  if (stale()) return;
+  App.img = im; App.imgId++;
   App.craft.regenerate();
   updateWorkChrome();
 }
 let projTimer = 0;
+/** Writes the pending project save at once (before switching project, craft or screen). */
+function saveProjectNow() {
+  if (!projTimer) return;
+  clearTimeout(projTimer); projTimer = 0;
+  const p = App.project;
+  if (!p || !App.img || p.noImage || !App.craft) return;
+  p.settings = App.craft.settingsSnapshot(); p.pct = App.craft.progressPct(); p.progKey = App.craft.progressKey(); p.updated = Date.now();
+  Projects.upsert(p);
+}
 /** Saves the current project (settings, thumbnail, progress) to the recent list – debounced. */
 function touchProject(thumbCanvas) {
   if (!App.project || !App.img || App.project.noImage) return;
   if (thumbCanvas) App.project.thumb = makeThumb(thumbCanvas);
   clearTimeout(projTimer);
   projTimer = setTimeout(() => {
+    projTimer = 0;
     if (!App.project) return;
     App.project.settings = App.craft.settingsSnapshot();
     App.project.pct = App.craft.progressPct();
+    App.project.progKey = App.craft.progressKey();
     App.project.updated = Date.now();
     Projects.upsert(App.project);
   }, 400);
@@ -2182,7 +2232,8 @@ function updateWorkChrome() {
   Crop.draw();
 }
 function enterCraft(id) {
-  if (App.craft && App.craft.leave) App.craft.leave();
+  loadToken++;
+  if (App.craft) { saveProjectNow(); if (App.craft.leave) App.craft.leave(); }
   App.craft = CRAFTS[id]; App.img = null; App.project = null; App.imgName = '';
   $('#home').hidden = true; $('#work').hidden = false; $('#work').dataset.craft = id;
   $(`#${App.craft.panelId} .imgSlot`).appendChild($('#imageBlock'));
@@ -2197,14 +2248,18 @@ function enterCraft(id) {
   updateWorkChrome();
 }
 function goHome() {
-  if (App.craft) { touchProject(); if (App.craft.leave) App.craft.leave(); }
+  loadToken++;
+  if (App.craft) { touchProject(); saveProjectNow(); if (App.craft.leave) App.craft.leave(); }
   App.craft = null; App.img = null; App.project = null;
   $('#work').hidden = true; $('#home').hidden = false;
   renderHome();
 }
 /** Navigation with history, so the browser's Back button (and the iPad swipe) returns to the start screen. */
 function go(craft, project) {
-  try { history.pushState({ craft }, '', '#' + craft); } catch {}
+  try {
+    if (history.state && history.state.craft) history.replaceState({ craft }, '', '#' + craft);
+    else history.pushState({ craft }, '', '#' + craft);
+  } catch {}
   if (project) openProject(project); else enterCraft(craft);
 }
 
@@ -2213,19 +2268,26 @@ function download(canvas, name) {
   canvas.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png');
 }
 const safeName = s => (s || 'craftdora').replace(/[\\/:*?"<>|]+/g, '_');
-/** Prints full-page images: pages = [{canvas, landscape}], paper 'a4' | 'a3'. Landscape pages are turned to portrait. */
-function printPages(pages, paper = 'a4') {
+/**
+ * Prints full-page images. produce(emit) draws the pages and calls emit(canvas, landscape) for each;
+ * every page is turned into an image at once and its canvas freed, so long charts also print on tablets.
+ * Landscape pages are turned to portrait. paper: 'a4' | 'a3'.
+ */
+function printPages(produce, paper = 'a4') {
   const [mw, mh] = paper === 'a3' ? [297, 420] : [210, 297];
   $('#pageStyle').textContent = `@media print { @page { size: ${paper === 'a3' ? 'A3' : 'A4'}; margin: 0; } #printRoot img { width: ${mw}mm; height: ${mh}mm; } }`;
   const root = $('#printRoot'); root.innerHTML = '';
-  let loaded = 0;
-  pages.forEach(pg => {
-    let c = pg.canvas || pg;
-    if (pg.landscape) { const r = mkCanvas(c.height, c.width), x = r.getContext('2d'); x.translate(r.width, 0); x.rotate(Math.PI / 2); x.drawImage(c, 0, 0); c = r; }
-    const im = new Image();
-    im.onload = () => { if (++loaded === pages.length) { busy(false); window.print(); } };
-    im.src = c.toDataURL('image/png'); root.appendChild(im);
-  });
+  const imgs = [];
+  try {
+    produce((c, landscape) => {
+      let src = c;
+      if (landscape) { src = mkCanvas(c.height, c.width); const x = src.getContext('2d'); x.translate(src.width, 0); x.rotate(Math.PI / 2); x.drawImage(c, 0, 0); c.width = 0; }
+      const im = new Image(); im.src = src.toDataURL('image/png'); src.width = 0;
+      root.appendChild(im); imgs.push(im);
+    });
+  } catch (e) { console.error(e); root.innerHTML = ''; busy(false); showErr(t('printError')); return; }
+  Promise.all(imgs.map(im => im.decode ? im.decode().catch(() => {}) : Promise.resolve()))
+    .then(() => { busy(false); window.print(); });
 }
 async function copyText(text, btn) {
   try { await navigator.clipboard.writeText(text); }
@@ -2382,13 +2444,19 @@ CRAFTS.stitch = (() => {
   const S = C.S;
   let pattern = null, patKey = '', renders = {}, done = null, doneCounts = [], undo = [], progKey = '', stroke = null, regionStart = -1;
   let timer = 0, gen = 0;
-  const base = mkCanvas(1, 1), over = mkCanvas(1, 1), wrap = document.createElement('div');
-  wrap.className = 'sheet'; base.className = 'layer'; over.className = 'layer'; wrap.append(base, over);
+  const over = mkCanvas(1, 1), wrap = document.createElement('div');
+  wrap.className = 'sheet'; over.className = 'layer';
 
+  /** Frees the cached renders' pixel memory (Safari limits the total canvas size). */
+  function freeRenders() {
+    for (const v of Object.values(renders)) { const c = v && (v.base || v); if (c && c.width !== undefined) c.width = c.height = 0; }
+    renders = {};
+  }
   C.cropAspect = () => S.shape === 'original' ? null : 1;
   C.cropCircle = () => S.shape === 'circle';
   C.ctlLabel = k => k === 'width' && S.shape === 'circle' ? t('diameter') : null;
   C.hasResult = () => !!pattern;
+  C.progressKey = () => pattern && done && done.some(v => v) ? 'p:' + progKey : '';
   C.canMark = () => !!pattern && S.view === 'progress';
   C.settingsSnapshot = () => Object.assign(Object.fromEntries(Object.keys(DEF).map(k => [k, S[k]])), { view: S.view });
   C.applySettings = o => { for (const k of Object.keys(DEF)) if (o[k] !== undefined) S[k] = o[k]; S.view = o.view || 'pattern'; syncControls(); };
@@ -2401,10 +2469,10 @@ CRAFTS.stitch = (() => {
   }
   C.enter = () => {
     Object.assign(S, DEF, store.get('settings', {}), { view: 'pattern', highlight: null });
-    pattern = null; patKey = ''; renders = {}; done = null; undo = [];
+    pattern = null; patKey = ''; freeRenders(); done = null; undo = [];
     syncControls(); updateLists(); updateTools();
   };
-  C.leave = () => { clearTimeout(timer); gen++; setStatus(''); };
+  C.leave = () => { clearTimeout(timer); gen++; setStatus(''); busy(false); freeRenders(); };
   C.newImage = () => { S.cropX = 0.5; S.cropY = 0.5; S.cropZoom = 1; patKey = ''; syncControls(); Crop.draw(); C.regenerate(); };
 
   // ---------------------------------------------------------------- generation
@@ -2418,7 +2486,8 @@ CRAFTS.stitch = (() => {
     const my = ++gen, img = App.img;
     busy(true);
     requestAnimationFrame(() => setTimeout(() => {
-      if (my !== gen || App.craft !== C) return;
+      if (App.craft !== C) { busy(false); return; }
+      if (my !== gen) return;
       const crop = Crop.current();
       const key = JSON.stringify([App.imgId, S.width, S.colors, S.cleanup, S.dmc, S.shape, crop && [crop.x | 0, crop.y | 0, crop.w | 0], S.vivid, S.contrast, S.highlights, S.shadows]);
       try {
@@ -2427,7 +2496,7 @@ CRAFTS.stitch = (() => {
                                        vivid: S.vivid, contrast: S.contrast, highlights: S.highlights, shadows: S.shadows });
           patKey = key; loadProgress();
         }
-        renders = {};
+        freeRenders();
         C.showView();
         touchProject(renderCells(pattern, Math.max(1, Math.floor(320 / Math.max(pattern.w, pattern.h))), true, false, false));
       } catch (e) { console.error(e); showErr(String(e.message || e)); }
@@ -2456,8 +2525,8 @@ CRAFTS.stitch = (() => {
     if (!pattern) { Stage.clear(); updateLists(); return; }
     if (S.view === 'progress') {
       const r = getRender('progress');
-      base.width = over.width = r.base.width; base.height = over.height = r.base.height;
-      base.getContext('2d').drawImage(r.base, 0, 0);
+      over.width = r.base.width; over.height = r.base.height;
+      r.base.className = 'layer'; wrap.replaceChildren(r.base, over);
       wrap.style.width = r.base.width + 'px'; wrap.style.height = r.base.height + 'px';
       Stage.set(wrap, r.base.width, r.base.height, { pixelated: true, maxS: Math.max(2, 64 / r.cell) });
       redrawOverlay();
@@ -2567,7 +2636,7 @@ CRAFTS.stitch = (() => {
   C.toggleDone = () => { S.showDone = !S.showDone; store.set('showDone', S.showDone); if (pattern) redrawOverlay(); updateTools(); };
   C.clearHighlight = () => { S.highlight = null; redrawOverlay(); updateTools(); };
   C.onTheme = () => { if (S.view === 'progress' && pattern) redrawOverlay(); };
-  C.onLang = () => { renders = {}; if (pattern) C.showView(); else updateLists(); };
+  C.onLang = () => { freeRenders(); if (pattern) C.showView(); else updateLists(); };
 
   // ---------------------------------------------------------------- side lists
   function updateTools() {
@@ -2631,7 +2700,7 @@ CRAFTS.stitch = (() => {
   C.print = () => {
     if (!pattern) return;
     busy(true);
-    setTimeout(() => printPages(renderPrintPages(pattern, S.colored, App.imgName).map(c => ({ canvas: c })), 'a4'), 30);
+    setTimeout(() => printPages(emit => renderPrintPages(pattern, S.colored, App.imgName, c => emit(c, false)), 'a4'), 30);
   };
   function copyList() {
     if (!pattern) return;
@@ -2671,13 +2740,19 @@ CRAFTS.pbn = (() => {
   const S = C.S, LONG = 2400;
   let R = null, rKey = '', renders = {}, painted = null, undo = [], progKey = '', stroke = null, tapReg = -1, paintedPerColor = [];
   let timer = 0, gen = 0, rafPending = false;
-  const fill = mkCanvas(1, 1), lines = mkCanvas(1, 1), wrap = document.createElement('div');
+  const gridC = mkCanvas(1, 1), fill = mkCanvas(1, 1), lines = mkCanvas(1, 1), wrap = document.createElement('div');
   wrap.className = 'sheet'; fill.className = 'layer'; lines.className = 'layer'; wrap.append(fill, lines);
 
   const size = () => App.img ? pbnSize(S.preset, S.orient, App.img.width, App.img.height) : pbnSize(S.preset, S.orient, 1, 1);
+  /** Frees the cached renders' pixel memory (Safari limits the total canvas size). */
+  function freeRenders() {
+    for (const v of Object.values(renders)) { const c = v && (v.base || v); if (c && c.width !== undefined) c.width = c.height = 0; }
+    renders = {};
+  }
   C.cropAspect = () => size().aspect;
   C.cropCircle = () => false;
   C.hasResult = () => !!R;
+  C.progressKey = () => R && painted && painted.some(v => v) ? 'pbn:' + progKey : '';
   C.canMark = () => !!R && S.view === 'progress';
   C.settingsSnapshot = () => Object.assign(Object.fromEntries(Object.keys(DEF).map(k => [k, S[k]])), { view: S.view });
   C.applySettings = o => { for (const k of Object.keys(DEF)) if (o[k] !== undefined) S[k] = o[k]; S.view = o.view || 'pattern'; syncControls(); };
@@ -2695,10 +2770,10 @@ CRAFTS.pbn = (() => {
   }
   C.enter = () => {
     Object.assign(S, DEF, store.get('pbnSettings', {}), { view: 'pattern', highlight: null });
-    R = null; rKey = ''; renders = {}; painted = null; undo = [];
+    R = null; rKey = ''; freeRenders(); painted = null; undo = [];
     syncControls(); updateLists(); updateTools();
   };
-  C.leave = () => { clearTimeout(timer); gen++; setStatus(''); };
+  C.leave = () => { clearTimeout(timer); gen++; setStatus(''); busy(false); freeRenders(); };
   C.newImage = () => {
     S.cropX = 0.5; S.cropY = 0.5; S.cropZoom = 1; rKey = '';
     S.orient = App.img.width > App.img.height ? 'landscape' : 'portrait';
@@ -2717,7 +2792,8 @@ CRAFTS.pbn = (() => {
     const my = ++gen, img = App.img;
     busy(true);
     requestAnimationFrame(() => setTimeout(() => {
-      if (my !== gen || App.craft !== C) return;
+      if (App.craft !== C) { busy(false); return; }
+      if (my !== gen) return;
       const crop = Crop.current(), paints = usingStash() ? Stash.forMatching() : null;
       const key = JSON.stringify([App.imgId, S.preset, S.orient, crop && [crop.x | 0, crop.y | 0, crop.w | 0, crop.h | 0], S.pColors, S.pDetail,
         paints && paints.map(p => p.hex + p.name), S.pVivid, S.pContrast, S.pHighlights, S.pShadows]);
@@ -2726,7 +2802,7 @@ CRAFTS.pbn = (() => {
           R = makePaintByNumbers(img, { crop, colors: S.pColors, detail: S.pDetail, paints,
                                         vivid: S.pVivid, contrast: S.pContrast, highlights: S.pHighlights, shadows: S.pShadows });
           rKey = key; loadProgress();
-          renders = {};
+          freeRenders();
         }
         C.showView();
         touchProject(renderPbnPainted(R, 320, false));
@@ -2790,7 +2866,7 @@ CRAFTS.pbn = (() => {
       if (painted[r]) { const v = S.showDone ? pal[c] : dim; return hl !== null && c !== hl ? mix(v, dim, 0.6) : v; }
       if (hl === null) return white;
       return c === hl ? mix(white, pal[c], 0.5) : mix(white, dim, 0.78);
-    });
+    }, gridC);
     const fx = fill.getContext('2d');
     fx.imageSmoothingEnabled = false; fx.clearRect(0, 0, fill.width, fill.height); fx.drawImage(grid, 0, 0, fill.width, fill.height);
     const lx = lines.getContext('2d'); lx.clearRect(0, 0, lines.width, lines.height);
@@ -2836,7 +2912,7 @@ CRAFTS.pbn = (() => {
   C.toggleDone = () => { S.showDone = !S.showDone; store.set('pbnShowDone', S.showDone); redrawProgress(); updateTools(); };
   C.clearHighlight = () => { S.highlight = null; redrawProgress(); updateLists(); };
   C.onTheme = () => redrawProgress();
-  C.onLang = () => { syncControls(); renders = {}; if (R) C.showView(); else updateLists(); };
+  C.onLang = () => { syncControls(); freeRenders(); if (R) C.showView(); else updateLists(); };
 
   // ---------------------------------------------------------------- side lists
   function updateTools() {
@@ -2903,7 +2979,7 @@ CRAFTS.pbn = (() => {
   C.print = () => {
     if (!R) return;
     busy(true);
-    setTimeout(() => { const r = renderPbnPrintPages(R, App.imgName, infoLine(), S.paper); printPages(r.pages, r.paper); }, 30);
+    setTimeout(() => printPages(emit => renderPbnPrintPages(R, App.imgName, infoLine(), S.paper).pages.forEach(p => emit(p.canvas, p.landscape)), S.paper), 30);
   };
   function copyList() {
     if (!R) return;
@@ -2952,6 +3028,7 @@ function init() {
   initEasterEgg();
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
   $$('.aboutBtn').forEach(b => b.addEventListener('click', () => $('#aboutDlg').showModal()));
+  $('#resetLayout').addEventListener('click', () => { Panels.reset(); toast(t('layoutResetDone')); });
   $('#aboutClose').addEventListener('click', () => $('#aboutDlg').close());
 
   // workspace toolbar
@@ -2995,7 +3072,7 @@ function init() {
     if (k === '+' || k === '=') Stage.zoomAt(1.25);
     else if (k === '-') Stage.zoomAt(0.8);
     else if (k === '0') Stage.fit();
-    else if (k === ' ' && !e.repeat) { Stage.space = true; e.preventDefault(); }
+    else if (k === ' ' && !e.repeat && (e.target === document.body || e.target.closest('#stage'))) { Stage.space = true; e.preventDefault(); }
   });
   window.addEventListener('keyup', e => { if (e.key === ' ') Stage.space = false; });
 

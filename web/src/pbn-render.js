@@ -60,8 +60,10 @@ function drawPbnLines(x, R, scale, ox, oy, opts = {}) {
 }
 
 /** Grid-resolution colour image: every pixel gets colourOf(regionIndex) → [r,g,b,a] 0…255 or null (transparent). */
-function pbnGridImage(R, colourOf) {
-  const c = mkCanvas(R.w, R.h), x = c.getContext('2d'), id = x.createImageData(R.w, R.h), d = id.data;
+function pbnGridImage(R, colourOf, into) {
+  const c = into || mkCanvas(R.w, R.h);
+  if (c.width !== R.w || c.height !== R.h) { c.width = R.w; c.height = R.h; }
+  const x = c.getContext('2d'), id = x.createImageData(R.w, R.h), d = id.data;
   const cache = new Array(R.nRegions);
   for (let i = 0, n = R.w * R.h; i < n; i++) {
     const r = R.comp[i]; let v = cache[r];
