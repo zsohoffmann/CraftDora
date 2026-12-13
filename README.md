@@ -263,7 +263,7 @@ CraftDora is free, and it will stay free. I'm an independent photographer, not a
 
   On Instagram, tag **[@zsolthoffmanncom](https://www.instagram.com/zsolthoffmanncom)** and use the hashtag **#CraftDora**, so I can find and admire your work.
 - 💬 **Tell a friend** or share it in your favourite cross-stitch group.
-- ☕ **[Buy me a coffee](https://buymeacoffee.com/zsolthoffmann)** – entirely optional, but the price of a coffee goes a surprisingly long way for a one-person project.
+- ☕ **[Buy me a coffee](https://buymeacoffee.com/zsolthoffmann)** – if you find CraftDora useful in your work and you are able to, you can support me with the price of a coffee.
 
 For someone working on their own, every mention means a lot. Thank you!
 
