@@ -34,6 +34,7 @@ const ICONS = {
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
   dropper: '<path d="m13.5 6.5 4 4"/><path d="M16 4a2.1 2.1 0 0 1 3 3l-2.2 2.3-3-3z"/><path d="m14.5 8-8.3 8.3-.9 2.9 2.9-.9 8.3-8.3"/>',
   trash: '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5"/>',
+  coffee: '<path d="M4.5 9.5h12v4.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 10.5h1.2a2.4 2.4 0 0 1 0 4.8h-1.5"/><path d="M8.5 3.5c-.7 1 .7 1.6 0 2.8M12.5 3.5c-.7 1 .7 1.6 0 2.8"/>',
   pencil: '<path d="m4.5 19.5 3.8-.9L19 7.9 16.1 5 5.4 15.7z"/>',
 };
 function fillIcons(root = document) {

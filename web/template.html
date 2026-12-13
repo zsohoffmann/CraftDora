@@ -181,7 +181,13 @@ details[open] > summary .chev { transform: rotate(90deg); }
 .proj .del span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(30,20,10,.55); }
 .proj .del svg { width: 16px; height: 16px; }
 .empty-recents { color: var(--muted); border: 1.5px dashed var(--line-2); border-radius: 14px; padding: 22px; text-align: center; }
-.home-foot { margin-top: 46px; color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.coffee-note { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); font-size: 13.5px; max-width: 620px; margin: 40px 0 0; }
+.coffee-note svg { width: 20px; height: 20px; flex: none; margin-top: 1px; color: var(--accent); }
+.coffee-note a { color: var(--ink); font-weight: 600; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+dialog .coffee-note { margin: 12px 0; }
+:root[data-theme="lavender"] .home-in > .coffee-note, :root[data-theme="lavender"] .home-in > .coffee-note a { color: #fbf3ec; }
+:root[data-theme="lavender"] .coffee-note svg { color: #fcbc0a; }
+.home-foot { margin-top: 18px; color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
 
 /* ---------- workspace */
 #work { position: fixed; inset: 0; }
@@ -325,6 +331,7 @@ dialog p { margin: 8px 0; }
     </div>
     <div class="recent-h"><h2 data-i18n="recent"></h2><span class="small muted" data-i18n="recentHint"></span></div>
     <div class="recents" id="recents"></div>
+    <p class="coffee-note"><svg class="i" data-icon="coffee"></svg><span data-i18n-html="coffeeNote"></span></p>
     <div class="home-foot">
       <span>© 2026 <a href="https://zsolthoffmann.com" target="_blank" rel="noopener">Zsolt Hoffmann</a></span>
       <a href="https://www.instagram.com/zsolthoffmanncom" target="_blank" rel="noopener">Instagram</a>
@@ -553,6 +560,7 @@ dialog p { margin: 8px 0; }
   <p data-i18n="aboutText"></p>
   <p data-i18n="aboutTips"></p>
   <p>© 2026 Zsolt Hoffmann · <a href="https://zsolthoffmann.com" target="_blank" rel="noopener">zsolthoffmann.com</a> · <a href="https://www.instagram.com/zsolthoffmanncom" target="_blank" rel="noopener">@zsolthoffmanncom</a> · <a href="https://github.com/zsohoffmann/CraftDora" target="_blank" rel="noopener">GitHub</a></p>
+  <p class="coffee-note"><svg class="i" data-icon="coffee"></svg><span data-i18n-html="coffeeNote"></span></p>
   <p class="small muted" data-i18n="aboutLegal"></p>
   <div style="text-align:right"><button class="primary" id="aboutClose">OK</button></div>
 </dialog>

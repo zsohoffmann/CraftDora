@@ -18,6 +18,8 @@ const STR = {
   noRecents: ['Your projects will appear here, so you can pick up where you left off.', 'A projektjeid itt jelennek meg, így ott folytathatod, ahol abbahagytad.'],
   removeProject: ['Remove from recent projects', 'Eltávolítás a legutóbbiak közül'],
   confirmRemove: ['Remove “{name}” from recent projects?', 'Eltávolítod a(z) „{name}” projektet a legutóbbiak közül?'],
+  coffeeNote: ['CraftDora is free and will stay free. If it made your day a little easier, you can <a href="https://buymeacoffee.com/zsolthoffmann" target="_blank" rel="noopener">buy me a coffee</a> – no pressure, your pattern turns out just as lovely either way.',
+               'A CraftDora ingyenes, és az is marad. Ha megkönnyítette a napodat, <a href="https://buymeacoffee.com/zsolthoffmann" target="_blank" rel="noopener">meghívhatsz egy kávéra</a> – semmi kötelező, a mintád így is ugyanolyan szép lesz.'],
   privacyShort: ['Your photos never leave your device.', 'A fotóid sosem hagyják el az eszközöd.'],
   home: ['Home', 'Kezdőlap'], untitled: ['Untitled', 'Névtelen'],
   themeauto: ['Theme: automatic', 'Téma: automatikus'], themelight: ['Theme: light', 'Téma: világos'], themedark: ['Theme: dark', 'Téma: sötét'],
