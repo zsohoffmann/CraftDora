@@ -118,10 +118,31 @@ function applyTheme() {
   else document.documentElement.dataset.theme = themePref;
   $$('.themeBtn').forEach(b => { b.title = t('theme' + themePref); b.setAttribute('aria-label', b.title); });
   const dark = themePref === 'dark' || (themePref === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-  $('meta[name=theme-color]').content = dark ? '#1e1b18' : '#efe8dc';
+  $('meta[name=theme-color]').content = themePref === 'lavender' ? '#9d85be' : dark ? '#1e1b18' : '#efe8dc';
   if (App.craft && App.craft.onTheme) App.craft.onTheme();
 }
-function cycleTheme() { themePref = { auto: 'light', light: 'dark', dark: 'auto' }[themePref]; store.set('theme', themePref); applyTheme(); }
+function cycleTheme() {
+  const order = ['auto', 'light', 'dark'].concat(store.get('lavender', false) ? ['lavender'] : []);
+  themePref = order[(order.indexOf(themePref) + 1) % order.length]; store.set('theme', themePref); applyTheme();
+}
+/** Easter egg: tap the tulip five times to unlock the hidden “lavender door” theme (it then joins the theme button's cycle). */
+function initEasterEgg() {
+  let taps = [];
+  $$('img.appIcon').forEach(im => im.addEventListener('click', () => {
+    const now = Date.now(); taps = taps.filter(x => now - x < 2500); taps.push(now);
+    if (taps.length < 5) return;
+    taps = [];
+    const first = !store.get('lavender', false);
+    store.set('lavender', true);
+    themePref = themePref === 'lavender' ? 'auto' : 'lavender'; store.set('theme', themePref); applyTheme();
+    if (first) toast(t('lavenderUnlocked'));
+  }));
+}
+let toastTimer = 0;
+function toast(msg) {
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3800);
+}
 /** Colour of the workspace background as "r,g,b" – finished parts fade into it. */
 function stageRGB() { return getComputedStyle(document.documentElement).getPropertyValue('--stage-dim').trim() || '239,232,220'; }
 

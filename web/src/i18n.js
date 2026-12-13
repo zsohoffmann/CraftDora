@@ -21,6 +21,8 @@ const STR = {
   privacyShort: ['Your photos never leave your device.', 'A fotóid sosem hagyják el az eszközöd.'],
   home: ['Home', 'Kezdőlap'], untitled: ['Untitled', 'Névtelen'],
   themeauto: ['Theme: automatic', 'Téma: automatikus'], themelight: ['Theme: light', 'Téma: világos'], themedark: ['Theme: dark', 'Téma: sötét'],
+  themelavender: ['Theme: lavender door', 'Téma: levendula ajtó'],
+  lavenderUnlocked: ['Secret theme unlocked: lavender door 💜 – the theme button now cycles to it too.', 'Titkos téma feloldva: levendula ajtó 💜 – mostantól a téma gombbal is elérhető.'],
   imageMissing: ['The photo of this project is no longer stored in this browser – please open it again.', 'Ennek a projektnek a fotója már nincs tárolva ebben a böngészőben – kérlek, nyisd meg újra.'],
 
   // ---- workspace, shared

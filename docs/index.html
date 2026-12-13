@@ -46,6 +46,25 @@
   --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35);
   color-scheme: dark;
 }
+:root[data-theme="lavender"] {   /* hidden easter-egg theme: a lavender door, coral, turquoise, mustard, ivory */
+  --paper: #9d85be; --weave: rgba(255,255,255,.07); --card: #fbf3ec; --card-2: #f3ddd0; --hover: rgba(99,184,204,.16);
+  --ink: #2f2444; --muted: #6e5f86; --line: rgba(47,36,68,.16); --line-2: rgba(47,36,68,.3);
+  --accent: #ec6146; --accent-soft: rgba(236,97,70,.14); --done: #2f8ea5; --stage-dim: 157,133,190; --control: #63b8cc;
+  --shadow: 0 1px 2px rgba(47,36,68,.18), 0 10px 26px rgba(47,36,68,.2);
+  color-scheme: light;
+}
+:root[data-theme="lavender"] .hero h1, :root[data-theme="lavender"] .hero p, :root[data-theme="lavender"] .brand b,
+:root[data-theme="lavender"] .recent-h, :root[data-theme="lavender"] .recent-h .muted, :root[data-theme="lavender"] .home-foot { color: #fbf3ec; }
+:root[data-theme="lavender"] .hero h1 em { color: #fcbc0a; }
+:root[data-theme="lavender"] .craft[data-craft="stitch"] .art { background: #fcbc0a; }
+:root[data-theme="lavender"] .craft[data-craft="pbn"] .art { background: #63b8cc; }
+:root[data-theme="lavender"] .craft::after, :root[data-theme="lavender"] #emptyState .card::after { border-color: #ec6146; opacity: .5; }
+:root[data-theme="lavender"] button.primary { background: #ec6146; color: #fff; }
+:root[data-theme="lavender"] .bar i { background: #fcbc0a; }
+:root[data-theme="lavender"] .empty-recents { color: #fbf3ec; border-color: rgba(251,243,236,.5); }
+#toast { position: fixed; left: 50%; top: 18px; transform: translate(-50%, -20px); opacity: 0; z-index: 100; pointer-events: none;
+  background: #2f2444; color: #fbf3ec; padding: 10px 16px; border-radius: 12px; box-shadow: var(--shadow); font-size: 13.5px; transition: .25s; max-width: calc(100vw - 32px); text-align: center; }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; }
 body {
@@ -541,6 +560,7 @@ dialog p { margin: 8px 0; }
 </dialog>
 
 <div id="printRoot"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
 // DMC thread colours: code, name, R, G, B.
 // Colour data: Sharla Gelfand, https://github.com/sharlagelfand/dmc (MIT licence).
@@ -690,6 +710,8 @@ const STR = {
   privacyShort: ['Your photos never leave your device.', 'A fotóid sosem hagyják el az eszközöd.'],
   home: ['Home', 'Kezdőlap'], untitled: ['Untitled', 'Névtelen'],
   themeauto: ['Theme: automatic', 'Téma: automatikus'], themelight: ['Theme: light', 'Téma: világos'], themedark: ['Theme: dark', 'Téma: sötét'],
+  themelavender: ['Theme: lavender door', 'Téma: levendula ajtó'],
+  lavenderUnlocked: ['Secret theme unlocked: lavender door 💜 – the theme button now cycles to it too.', 'Titkos téma feloldva: levendula ajtó 💜 – mostantól a téma gombbal is elérhető.'],
   imageMissing: ['The photo of this project is no longer stored in this browser – please open it again.', 'Ennek a projektnek a fotója már nincs tárolva ebben a böngészőben – kérlek, nyisd meg újra.'],
 
   // ---- workspace, shared
@@ -1710,10 +1732,31 @@ function applyTheme() {
   else document.documentElement.dataset.theme = themePref;
   $$('.themeBtn').forEach(b => { b.title = t('theme' + themePref); b.setAttribute('aria-label', b.title); });
   const dark = themePref === 'dark' || (themePref === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-  $('meta[name=theme-color]').content = dark ? '#1e1b18' : '#efe8dc';
+  $('meta[name=theme-color]').content = themePref === 'lavender' ? '#9d85be' : dark ? '#1e1b18' : '#efe8dc';
   if (App.craft && App.craft.onTheme) App.craft.onTheme();
 }
-function cycleTheme() { themePref = { auto: 'light', light: 'dark', dark: 'auto' }[themePref]; store.set('theme', themePref); applyTheme(); }
+function cycleTheme() {
+  const order = ['auto', 'light', 'dark'].concat(store.get('lavender', false) ? ['lavender'] : []);
+  themePref = order[(order.indexOf(themePref) + 1) % order.length]; store.set('theme', themePref); applyTheme();
+}
+/** Easter egg: tap the tulip five times to unlock the hidden “lavender door” theme (it then joins the theme button's cycle). */
+function initEasterEgg() {
+  let taps = [];
+  $$('img.appIcon').forEach(im => im.addEventListener('click', () => {
+    const now = Date.now(); taps = taps.filter(x => now - x < 2500); taps.push(now);
+    if (taps.length < 5) return;
+    taps = [];
+    const first = !store.get('lavender', false);
+    store.set('lavender', true);
+    themePref = themePref === 'lavender' ? 'auto' : 'lavender'; store.set('theme', themePref); applyTheme();
+    if (first) toast(t('lavenderUnlocked'));
+  }));
+}
+let toastTimer = 0;
+function toast(msg) {
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3800);
+}
 /** Colour of the workspace background as "r,g,b" – finished parts fade into it. */
 function stageRGB() { return getComputedStyle(document.documentElement).getPropertyValue('--stage-dim').trim() || '239,232,220'; }
 
@@ -2888,6 +2931,7 @@ function init() {
   // preferences
   $$('.langSel').forEach(s => s.addEventListener('change', e => { langPref = e.target.value; store.set('lang', langPref); applyI18n(); Stash.onLang(); }));
   $$('.themeBtn').forEach(b => b.addEventListener('click', cycleTheme));
+  initEasterEgg();
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
   $$('.aboutBtn').forEach(b => b.addEventListener('click', () => $('#aboutDlg').showModal()));
   $('#aboutClose').addEventListener('click', () => $('#aboutDlg').close());

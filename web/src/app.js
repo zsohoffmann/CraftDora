@@ -21,6 +21,7 @@ function init() {
   // preferences
   $$('.langSel').forEach(s => s.addEventListener('change', e => { langPref = e.target.value; store.set('lang', langPref); applyI18n(); Stash.onLang(); }));
   $$('.themeBtn').forEach(b => b.addEventListener('click', cycleTheme));
+  initEasterEgg();
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
   $$('.aboutBtn').forEach(b => b.addEventListener('click', () => $('#aboutDlg').showModal()));
   $('#aboutClose').addEventListener('click', () => $('#aboutDlg').close());
