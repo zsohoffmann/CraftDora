@@ -92,37 +92,26 @@ Every export (PNG and printed pages) carries a small grey “Made with CraftDora
 
 ## Screenshots
 
-### The studio (web)
+The screenshots show the web version.
+
+### Start screen
 
 <p align="center">
   <img src="docs/screenshot-studio-start.jpg" alt="CraftDora start screen: the Cross-stitch and Paint by numbers cards and recent projects with thumbnails and progress">
-  <br><em>Start screen – choose a craft or carry on with a recent project</em>
+  <br><em>Choose a craft or carry on with a recent project</em>
 </p>
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/screenshot-studio-cross-stitch.jpg" alt="Cross-stitch workspace: the chart on the canvas, the pattern settings panel on the left and the DMC thread list on the right"></td>
-    <td width="50%"><img src="docs/screenshot-studio-paint-by-numbers.jpg" alt="Paint-by-numbers workspace in Progress view: painted areas filled with their colours, the colour key with progress on the right"></td>
-  </tr>
-  <tr>
-    <td align="center"><em>Cross-stitch – the chart with floating panels</em></td>
-    <td align="center"><em>Paint by numbers – marking painted areas</em></td>
-  </tr>
-</table>
-
-<p align="center"><sub>Photos in the screenshots © Zsolt Hoffmann</sub></p>
 
 ### Cross-stitch
 
 <p align="center">
-  <img src="docs/screenshot-pattern.png" alt="CraftDora main window: settings in the sidebar and the generated cross-stitch chart with symbols, grid numbers and the DMC thread key">
-  <br><em>Pattern view – settings on the left, the chart with symbols and the DMC key on the right</em>
+  <img src="docs/screenshot-pattern.jpg" alt="Cross-stitch workspace: the chart with symbols, grid numbers and the DMC key on the canvas, pattern settings in a floating panel on the left and the thread list on the right">
+  <br><em>Pattern view – the chart on the canvas, settings and threads in floating panels</em>
 </p>
 
 <table>
   <tr>
     <td width="50%"><img src="docs/screenshot-preview.jpg" alt="Stitched preview: shaded cross stitches on Aida fabric"></td>
-    <td width="50%"><img src="docs/screenshot-progress.png" alt="Progress view: finished colour areas have faded away, only the remaining stitches are visible"></td>
+    <td width="50%"><img src="docs/screenshot-progress.jpg" alt="Progress view: finished colours have faded away, only the remaining stitches are visible; the thread list shows progress per colour"></td>
   </tr>
   <tr>
     <td align="center"><em>Preview – roughly how it will look stitched</em></td>
@@ -131,9 +120,29 @@ Every export (PNG and printed pages) carries a small grey “Made with CraftDora
 </table>
 
 <p align="center">
-  <img src="docs/screenshot-threads.png" width="320" alt="Thread list with DMC codes, names and stitch counts">
+  <img src="docs/screenshot-threads.jpg" width="320" alt="Thread list with DMC codes, names and stitch counts">
   <br><em>Thread list with DMC codes and stitch counts</em>
 </p>
+
+### Paint by numbers
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshot-pbn-outline.jpg" alt="Paint-by-numbers outline view: numbered areas and the colour key"></td>
+    <td width="50%"><img src="docs/screenshot-pbn-painted.jpg" alt="Painted preview of the same picture with a canvas texture"></td>
+  </tr>
+  <tr>
+    <td align="center"><em>Outline – numbered areas and the colour key</em></td>
+    <td align="center"><em>Painted – how the finished painting will look</em></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshot-studio-paint-by-numbers.jpg" alt="Paint-by-numbers Progress view: painted areas filled with their colours, the colour key with progress per colour">
+  <br><em>Progress – tap the areas you have painted</em>
+</p>
+
+<p align="center"><sub>Photos in the screenshots © Zsolt Hoffmann</sub></p>
 
 ## Examples
 
