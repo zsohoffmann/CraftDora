@@ -61,6 +61,13 @@
 :root[data-theme="lavender"] .craft::after, :root[data-theme="lavender"] #emptyState .card::after { border-color: #ec6146; opacity: .5; }
 :root[data-theme="lavender"] button.primary { background: #ec6146; color: #fff; }
 :root[data-theme="lavender"] .bar i { background: #fcbc0a; }
+:root[data-theme="lavender"] .toggle input:checked { background: #fcbc0a; }
+:root[data-theme="lavender"] .toggle input:checked::after { box-shadow: 0 1px 2px rgba(47,36,68,.45); }
+:root[data-theme="lavender"] .seg button.sel { background: #fcbc0a; color: #2f2444; box-shadow: 0 1px 2px rgba(47,36,68,.25); }
+:root[data-theme="lavender"] button.on, :root[data-theme="lavender"] button.ghost.on { background: rgba(252,188,10,.3); box-shadow: inset 0 0 0 1.5px #e3a600; }
+:root[data-theme="lavender"] .item.sel { background: rgba(252,188,10,.25); box-shadow: inset 0 0 0 1.5px #e3a600; }
+:root[data-theme="lavender"] #status { background: #fcbc0a; color: #2f2444; border-color: transparent; font-weight: 600; }
+:root[data-theme="lavender"] #busy::before { border-top-color: #fcbc0a; }
 :root[data-theme="lavender"] .empty-recents { color: #fbf3ec; border-color: rgba(251,243,236,.5); }
 #toast { position: fixed; left: 50%; top: 18px; transform: translate(-50%, -20px); opacity: 0; z-index: 100; pointer-events: none;
   background: #2f2444; color: #fbf3ec; padding: 10px 16px; border-radius: 12px; box-shadow: var(--shadow); font-size: 13.5px; transition: .25s; max-width: calc(100vw - 32px); text-align: center; }
