@@ -5,20 +5,20 @@
 <h1 align="center">CraftDora</h1>
 
 <p align="center">
-  <b>Turn your photos into cross-stitch patterns and paint-by-numbers sheets – free and offline, in any browser (cross-stitch also as a Mac app).</b><br>
+  <b>Turn your photos into cross-stitch patterns and paint-by-numbers sheets – free and offline, in any browser or as an app for Mac and Windows.</b><br>
   Created by <a href="https://zsolthoffmann.com">Zsolt Hoffmann</a> · <a href="https://www.instagram.com/zsolthoffmanncom">Instagram</a>
 </p>
 
 <p align="center">
   <img alt="macOS 12+" src="https://img.shields.io/badge/macOS-12%2B-lightgrey">
-  <img alt="Apple silicon" src="https://img.shields.io/badge/Apple%20silicon-M1%E2%80%93M4-lightgrey">
+  <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-lightgrey">
   <img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-c2185b">
   <img alt="Languages: English, Hungarian" src="https://img.shields.io/badge/languages-English%20%7C%20Magyar-c2185b">
 </p>
 
 <p align="center">
   <a href="https://zsohoffmann.github.io/CraftDora/"><b>▶ Try CraftDora in your browser</b></a> – works on Windows, Mac, Linux and iPad, nothing to install
-  &nbsp;·&nbsp; <a href="../../releases"><b>Download the Mac app</b></a>
+  &nbsp;·&nbsp; <a href="../../releases"><b>Download for Mac or Windows</b></a>
 </p>
 
 ---
@@ -35,7 +35,7 @@ We live in the age of AI, where images can be generated in seconds. CraftDora go
 
 The web version is a small craft studio. The start screen offers two crafts and your recent projects:
 
-- **Cross-stitch** – a symbol chart with real DMC thread colours, a stitched preview and progress tracking (also available as a native Mac app).
+- **Cross-stitch** – a symbol chart with real DMC thread colours, a stitched preview and progress tracking.
 - **Paint by numbers** – numbered areas, a colour key, a painted preview and a printable outline sheet, optionally matched to the paints you own.
 
 Every export (PNG and printed pages) carries a small grey “Made with CraftDora” label in a corner.
@@ -86,8 +86,8 @@ Every export (PNG and printed pages) carries a small grey “Made with CraftDora
 - Light and dark mode (automatic or manual), English and Hungarian (automatic or manual).
 
 **Everything else**
-- English and Hungarian interface (follows your system language; can be changed in the sidebar)
-- Native Mac app **and** a web version that runs in any modern browser
+- English and Hungarian interface (follows your system language; can be changed at the top right)
+- Runs in any modern browser, or as a desktop app for Mac and Windows
 - 100% offline – no account, no tracking, no network access
 
 ## Screenshots
@@ -169,7 +169,7 @@ The screenshots show the web version.
 
 ## Use it in your browser (Windows, Mac, Linux, iPad)
 
-Open **[zsohoffmann.github.io/CraftDora](https://zsohoffmann.github.io/CraftDora/)** – that's it. For cross-stitch, the web version has the same features as the Mac app: shapes and crop, image adjustments, DMC thread matching, the stitched preview and progress tracking. Paint by numbers is available in the web version only.
+Open **[zsohoffmann.github.io/CraftDora](https://zsohoffmann.github.io/CraftDora/)** – that's it. The browser version and the desktop apps are the same studio with the same features.
 
 - **Your photos never leave your device.** Everything is processed inside your browser; nothing is uploaded.
 - **Works offline.** Once the page has loaded, you don't need an internet connection. You can also save the page (*File → Save Page As…*, or download [`docs/index.html`](docs/index.html)) and open the file from your computer any time.
@@ -177,36 +177,39 @@ Open **[zsohoffmann.github.io/CraftDora](https://zsohoffmann.github.io/CraftDora
 - Your projects, paint stash and progress are saved in the browser you use. Clearing your browser data also clears them – export your paint stash as JSON if you want a backup.
 - Works best in an up-to-date Chrome, Edge, Firefox or Safari. HEIC photos open in Safari; in other browsers, use JPEG or PNG.
 
-## Download & install the Mac app
+## Download the desktop app (Mac and Windows)
 
-**Requirements:** a Mac with **Apple silicon** (M1, M2, M3, M4 …) and **macOS 12 Monterey or later**. Intel Macs are not supported – please use the [web version](https://zsohoffmann.github.io/CraftDora/) instead.
+The desktop apps are the same studio in its own window – handy if you prefer an app icon to a browser tab. Everything works offline, and your projects, paint stash and progress are kept by the app.
 
-1. Download **`CraftDora.dmg`** from the [**Releases**](../../releases) page.
-2. Open the DMG and drag **CraftDora** into your **Applications** folder.
-3. **The first time you open it, macOS will warn you** that it can't verify the app. This is expected: CraftDora is a free, independent project and isn't signed with a paid Apple Developer ID. To open it anyway:
-   - **macOS 15 Sequoia and later:** try to open CraftDora once, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to the CraftDora message. Confirm with your password.
-   - **macOS 12–14:** right-click (or Control-click) CraftDora in Applications, choose **Open**, then click **Open** in the dialog.
-   - **Or, in Terminal:**
-     ```bash
-     xattr -dr com.apple.quarantine /Applications/CraftDora.app
-     ```
+Download the file for your computer from the [**Releases**](../../releases) page:
 
-You only need to do this once. The full source code is right here, so you can check exactly what the app does – or build it yourself.
+| | File | Requirements |
+|---|---|---|
+| **Mac** | `CraftDora-mac.dmg` | macOS 12 Monterey or later – Apple silicon **and** Intel |
+| **Windows** | `CraftDora-windows.exe` | Windows 10 or 11 (64-bit), with the Microsoft Edge WebView2 Runtime, which Windows 11 and up-to-date Windows 10 already include |
+
+**Mac:** open the DMG and drag **CraftDora** into your **Applications** folder. **The first time you open it, macOS will warn you** that it can't verify the app. This is expected: CraftDora is a free, independent project and isn't signed with a paid Apple Developer ID. To open it anyway:
+- **macOS 15 Sequoia and later:** try to open CraftDora once, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to the CraftDora message. Confirm with your password.
+- **macOS 12–14:** right-click (or Control-click) CraftDora in Applications, choose **Open**, then click **Open** in the dialog.
+- **Or, in Terminal:**
+  ```bash
+  xattr -dr com.apple.quarantine /Applications/CraftDora.app
+  ```
+
+**Windows:** the EXE is a single file – no installation needed; put it wherever you like and double-click it. Windows SmartScreen may say *“Windows protected your PC”*, because the app isn't signed with a paid certificate: click **More info → Run anyway**.
+
+You only need to do this once. The full source code is right here, so you can check exactly what the apps do – or build them yourself.
 
 ## Build from source
 
-You need the Xcode Command Line Tools (the full Xcode app is not required):
+**Desktop apps.** The GitHub Actions workflow [`.github/workflows/desktop.yml`](.github/workflows/desktop.yml) builds both from the web studio: open the **Actions** tab, choose **Desktop apps → Run workflow**, and download the files from the finished run. Pushing a tag such as `v2.0` also creates a draft release with both files.
 
-```bash
-xcode-select --install
-git clone <this repository>
-cd CraftDora
-bash build.sh
-```
-
-The script compiles the app, signs it ad hoc for your own Mac and creates `build/CraftDora.app` and `build/CraftDora.dmg`. You can also double-click **`Build DMG.command`** in Finder.
+- **Mac**, on a Mac with the Xcode Command Line Tools (`xcode-select --install`): `bash desktop/macos/build.sh` creates `desktop/macos/build/CraftDora-mac.dmg`. The app is a small Swift/WebKit window around the studio ([`desktop/macos`](desktop/macos)).
+- **Windows**, with the .NET 8 SDK: `python web/build.py` and then `dotnet publish desktop/windows/CraftDora.csproj -c Release -o out` creates `out/CraftDora.exe`. The app is a small WebView2 window around the studio ([`desktop/windows`](desktop/windows)).
 
 Apps you build yourself don't trigger the Gatekeeper warning on your own Mac.
+
+**The classic native Mac app.** The original SwiftUI cross-stitch app (version 1) is still in the repository root. Build it with `bash build.sh` (or double-click **`Build DMG.command`**); it creates `build/CraftDora.app` and `build/CraftDora.dmg`.
 
 ### Working on the web version
 
@@ -232,7 +235,7 @@ python3 web/build.py
 
 1. **Open an image** – click *Open Image…* (⌘O) or drop a photo onto the window.
 2. **Choose the shape** – Original, Square or Circle. For square and circle, drag the frame on the thumbnail and use *Crop zoom* to pick the part you want.
-3. **Set the size and colours** – the width in stitches decides the finished size (see the estimate in the sidebar); fewer colours means an easier project.
+3. **Set the size and colours** – the width in stitches decides the finished size (see the estimate in the Pattern panel); fewer colours means an easier project.
 4. **Fine-tune the image** – vibrance, contrast, highlights and shadows. Faded or hazy photos often benefit from +15–25% contrast.
 5. **Check the Preview** to see how it will look stitched.
 6. **Export** – *PNG…* (⌘S) or *PDF…* (⌘E) for printing. Copy the thread list for shopping.
@@ -245,7 +248,7 @@ python3 web/build.py
 
 ## Privacy
 
-CraftDora never sends anything over the internet. Your images are processed only on your own device – in the Mac app or inside your browser – and are never uploaded anywhere. The only data it stores is your progress, your recent projects, your paint stash and a few preferences: the Mac app keeps them in `~/Library/Application Support/CraftDora/Progress`, the web version in your browser's storage (local storage and IndexedDB).
+CraftDora never sends anything over the internet. Your images are processed only on your own device – in the desktop app or inside your browser – and are never uploaded anywhere. The only data it stores is your progress, your recent projects, your paint stash and a few preferences, in the browser's or the app's own storage (local storage and IndexedDB).
 
 ## How CraftDora was made
 
