@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- CraftDora Studio for Windows – a small native window around the web studio (docs/index.html).
+       © 2026 Zsolt Hoffmann – zsolthoffmann.com. Licensed under the GNU GPL v3. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>CraftDora</AssemblyName>
+    <RootNamespace>CraftDora</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <Version>2.0.0</Version>
+    <Product>CraftDora</Product>
+    <Company>Zsolt Hoffmann</Company>
+    <Copyright>© 2026 Zsolt Hoffmann – zsolthoffmann.com</Copyright>
+    <Description>CraftDora – cross-stitch and paint-by-numbers studio</Description>
+    <!-- one self-contained .exe: no .NET installation needed -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\docs\index.html" LogicalName="index.html" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,64 @@
+# Builds the CraftDora desktop apps from the web studio:
+#   macOS – CraftDora-mac.dmg (universal: Apple silicon + Intel, ad-hoc signed)
+#   Windows – CraftDora-windows.exe (single self-contained file, WebView2)
+# Run it from the Actions tab ("Run workflow"). Pushing a tag like v2.0 also creates a draft release with both files.
+name: Desktop apps
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [desktop]
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build app and DMG
+        run: bash desktop/macos/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CraftDora-mac
+          path: desktop/macos/build/CraftDora-mac.dmg
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build the web studio
+        run: python web/build.py
+      - name: Build the EXE
+        run: dotnet publish desktop/windows/CraftDora.csproj -c Release -o out
+      - name: Rename
+        shell: bash
+        run: mv out/CraftDora.exe out/CraftDora-windows.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CraftDora-windows
+          path: out/CraftDora-windows.exe
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/CraftDora-mac.dmg dist/CraftDora-windows.exe \
+            --repo "$GITHUB_REPOSITORY" --draft --title "CraftDora $GITHUB_REF_NAME" \
+            --notes "Cross-stitch and paint-by-numbers studio for macOS (Apple silicon and Intel) and Windows."
